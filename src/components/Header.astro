@@ -123,14 +123,23 @@ const mainLinks = [
     justify-content: space-between;
     gap: 24px;
     color: var(--white);
-    transition: background-color .4s ease, padding .4s ease, box-shadow .4s ease;
+    transition: background-color .4s ease, box-shadow .4s ease;
   }
 
   .site-nav.is-solid {
-    padding-top: 10px;
-    padding-bottom: 10px;
     background-color: var(--teal);
     box-shadow: 0 8px 30px rgba(20, 35, 43, .28);
+  }
+
+  /* Die Leiste wird nur an großen Bildschirmen beim Scrollen flacher: Auf dem Handy würde die
+     Höhenänderung mitten im Scrollen das Bild ruckeln lassen. */
+  @media (min-width: 900px) {
+    .site-nav { transition: background-color .4s ease, padding .4s ease, box-shadow .4s ease; }
+    .site-nav.is-solid { padding-top: 10px; padding-bottom: 10px; }
+  }
+
+  @media (max-width: 899px) {
+    .site-nav { padding-top: 12px; }
   }
 
   .site-nav__logo { display: flex; align-items: center; min-height: 44px; }

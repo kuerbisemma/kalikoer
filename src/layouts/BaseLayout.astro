@@ -149,13 +149,15 @@ const nextConcertIso = t.index.events.cards[0]?.isoDate ?? '';
         var parallax = document.querySelector('[data-parallax]');
         var fade = document.querySelector('[data-parallax-fade]');
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // Auf Touch-Geräten läuft das Scrollen neben dem Skript her; das Mitbewegen würde dort ruckeln.
+        var canParallax = !reduce && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)').matches;
         var ticking = false;
 
         function update() {
           ticking = false;
           var y = window.scrollY || 0;
           if (nav) { nav.classList.toggle('is-solid', y > 60); }
-          if (!reduce && parallax && y < window.innerHeight * 1.3) {
+          if (canParallax && parallax && y < window.innerHeight * 1.3) {
             parallax.style.transform = 'translate3d(0,' + (y * 0.3).toFixed(1) + 'px,0) scale(1.06)';
             if (fade) {
               fade.style.transform = 'translate3d(0,' + (y * -0.12).toFixed(1) + 'px,0)';

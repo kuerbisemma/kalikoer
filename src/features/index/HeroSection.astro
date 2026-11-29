@@ -25,7 +25,9 @@ const event = t.index.events.cards[0];
   </picture>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__text" data-parallax-fade>
-    <h1 class="display display--l hero__title">{t.index.hero.title}</h1>
+    <h1 class="display display--l hero__title">
+      {t.index.hero.title.split(' ').map((word) => <><span class="nowrap">{word}</span>{' '}</>)}
+    </h1>
     <p class="hero__lead">{t.index.hero.lead}</p>
   </div>
 </header>
@@ -76,15 +78,23 @@ const event = t.index.events.cards[0];
 
   .hero__img {
     position: absolute;
-    top: -4%;
+    top: 0;
     left: 0;
     width: 100%;
-    height: 112%;
+    height: 100%;
     max-width: none;
     object-fit: cover;
     object-position: 30% 40%;
-    transform: scale(1.06);
-    will-change: transform;
+  }
+
+  /* Mitbewegen des Fotos nur mit Maus an großen Bildschirmen; auf Touch-Geräten ruckelt es. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+    .hero__img {
+      top: -4%;
+      height: 112%;
+      transform: scale(1.06);
+      will-change: transform;
+    }
   }
 
   .hero__shade {

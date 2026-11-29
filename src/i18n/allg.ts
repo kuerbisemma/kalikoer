@@ -325,7 +325,7 @@ const allg = {
   datenschutz: {
     hero: {
       tag: 'Rechtliches',
-      title: 'Datenschutz.'
+      title: 'Daten\u00ADschutz.'
     },
     headings: {
       h1: '1. Verantwortliche Stelle',
