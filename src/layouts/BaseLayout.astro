@@ -1,5 +1,4 @@
 ---
-import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
@@ -8,10 +7,10 @@ import { getTranslations, type Language } from '../i18n';
 
 interface Props {
   title: string;
-  bodyClass: 'page-index' | 'page-archiv' | 'page-galerie' | 'page-partner' | 'page-impressum' | 'page-datenschutz';
-  activePage?: 'home' | 'archiv' | 'galerie' | 'partner' | 'impressum' | 'datenschutz';
+  bodyClass: 'page-index' | 'page-mitsingen' | 'page-archiv' | 'page-galerie' | 'page-partner' | 'page-impressum' | 'page-datenschutz';
+  activePage?: 'home' | 'mitsingen' | 'archiv' | 'galerie' | 'partner' | 'impressum' | 'datenschutz';
   language?: Language;
-  languageBasePath?: '/' | '/archiv' | '/galerie' | '/partner' | '/impressum' | '/Datenschutz';
+  languageBasePath?: '/' | '/mitsingen' | '/archiv' | '/galerie' | '/partner' | '/impressum' | '/Datenschutz';
   contactHref?: string;
   description?: string;
   canonicalPath?: string;
@@ -25,11 +24,10 @@ const {
   activePage = 'home',
   language = 'de',
   languageBasePath = '/',
-  contactHref = 'index.html#kontakt',
   description = 'kalikoer ist ein Chor in Immenstadt im Allgäu. Wir proben dienstags um 19:15 Uhr und freuen uns auf neue Sängerinnen und Sänger.',
   canonicalPath = '/',
   noindex = false,
-  ogImage = '/images/konzert2025.jpg'
+  ogImage = '/images/hero-konzert-1200.jpg'
 } = Astro.props;
 
 const t = getTranslations(language);
@@ -61,12 +59,12 @@ const musicGroupSchema = {
   ]
 };
 
-const dePath = languageBasePath === '/' ? '/index.html' : `${languageBasePath}.html`;
-const allgPath = languageBasePath === '/' ? '/allg.html' : `/allg${languageBasePath}.html`;
+// Datum des nächsten Konzerts: steuert, ob die Seite den Konzert- oder den Hörproben-Einstieg zeigt.
+const nextConcertIso = t.index.events.cards[0]?.isoDate ?? '';
 ---
 
 <!DOCTYPE html>
-<html lang={language === 'allg' ? 'de-CH' : 'de'}>
+<html lang={language === 'allg' ? 'de-CH' : 'de'} data-next-concert={nextConcertIso}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -74,6 +72,7 @@ const allgPath = languageBasePath === '/' ? '/allg.html' : `/allg${languageBaseP
     <meta name="description" content={description} />
     <meta name="keywords" content={seoKeywords} />
     <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#275D6F" />
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:type" content="website" />
@@ -92,93 +91,99 @@ const allgPath = languageBasePath === '/' ? '/allg.html' : `/allg${languageBaseP
     {shouldRenderMusicGroupSchema && (
       <script type="application/ld+json" set:html={JSON.stringify(musicGroupSchema)}></script>
     )}
+    <link rel="preload" href="/fonts/roboto-slab/roboto-slab-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rosario/rosario-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && 'IntersectionObserver' in window) {
+          root.classList.add('js');
+        }
+        var iso = root.getAttribute('data-next-concert');
+        var end = iso ? new Date(iso + 'T23:59:59') : null;
+        if (!end || isNaN(end.getTime()) || end < new Date()) {
+          root.classList.add('no-concert');
+        }
+      })();
+    </script>
   </head>
   <body class={bodyClass}>
-    <div class="language-chooser-wrap">
-      <div class="language-chooser" aria-label={t.languageChooser.label}>
-        <span>{t.languageChooser.label}</span>
-        <a href={dePath} class={language === 'de' ? 'active' : undefined}>{t.languageChooser.de}</a>
-        <a href={allgPath} class={language === 'allg' ? 'active' : undefined}>{t.languageChooser.allg}</a>
-      </div>
-    </div>
-    <TopBar contactHref={contactHref} language={language} />
-    <Header activePage={activePage} language={language} />
-    <slot />
-    <Footer language={language} />
+    <Header activePage={activePage} language={language} languageBasePath={languageBasePath} />
+    <main>
+      <slot />
+    </main>
+    <Footer language={language} languageBasePath={languageBasePath} />
     <CookieBanner language={language} />
     <Lightbox />
 
     <script is:inline>
-      function toggleMenu() {
-        document.getElementById('mobileMenu')?.classList.toggle('open');
-      }
+      (function () {
+        var root = document.documentElement;
 
-      document.addEventListener('click', function (e) {
-        const menu = document.getElementById('mobileMenu');
-        const hamburger = document.querySelector('.hamburger');
-
-        if (!menu || !hamburger) {
-          return;
+        // Ohne anstehendes Konzert führen „Konzerte“-Links zu den bisherigen Programmen.
+        if (root.classList.contains('no-concert')) {
+          document.querySelectorAll('[data-concert-link]').forEach(function (a) {
+            a.setAttribute('href', a.getAttribute('data-concert-link'));
+          });
         }
 
-        if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
-          menu.classList.remove('open');
+        // Abschnitte beim Hineinscrollen einblenden.
+        var items = document.querySelectorAll('.rv');
+        if (root.classList.contains('js')) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+          items.forEach(function (el) { io.observe(el); });
         }
-      });
+
+        // Kopfzeile einfärben, sobald gescrollt wird; Hero-Foto langsamer mitbewegen.
+        var nav = document.getElementById('siteNav');
+        var parallax = document.querySelector('[data-parallax]');
+        var fade = document.querySelector('[data-parallax-fade]');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var ticking = false;
+
+        function update() {
+          ticking = false;
+          var y = window.scrollY || 0;
+          if (nav) { nav.classList.toggle('is-solid', y > 60); }
+          if (!reduce && parallax && y < window.innerHeight * 1.3) {
+            parallax.style.transform = 'translate3d(0,' + (y * 0.3).toFixed(1) + 'px,0) scale(1.06)';
+            if (fade) {
+              fade.style.transform = 'translate3d(0,' + (y * -0.12).toFixed(1) + 'px,0)';
+              fade.style.opacity = String(Math.max(0, 1 - y / 520));
+            }
+          }
+        }
+
+        window.addEventListener('scroll', function () {
+          if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+        }, { passive: true });
+        update();
+      })();
 
       function setCookie(choice) {
         localStorage.setItem('cookieConsent', choice);
-        const banner = document.getElementById('cookieBanner');
+        var banner = document.getElementById('cookieBanner');
         if (banner) {
           banner.style.display = 'none';
         }
       }
 
       if (!localStorage.getItem('cookieConsent')) {
-        const banner = document.getElementById('cookieBanner');
-        if (banner) {
-          banner.style.display = 'block';
+        var cookieBanner = document.getElementById('cookieBanner');
+        if (cookieBanner) {
+          cookieBanner.style.display = 'block';
         }
       }
     </script>
-
-    <style is:inline>
-      .language-chooser-wrap {
-        background: var(--dark);
-        display: flex;
-        justify-content: flex-end;
-        padding: 8px 40px;
-      }
-
-      .language-chooser {
-        display: inline-flex;
-        gap: 10px;
-        align-items: center;
-        color: rgba(255,255,255,.9);
-        font-size: 12px;
-        letter-spacing: .5px;
-      }
-
-      .language-chooser a {
-        color: rgba(255,255,255,.75);
-        text-decoration: none;
-        border: 1px solid rgba(255,255,255,.25);
-        border-radius: 999px;
-        padding: 4px 10px;
-      }
-
-      .language-chooser a.active {
-        color: var(--white);
-        border-color: #6fa8be;
-      }
-
-      @media (max-width: 900px) {
-        .language-chooser-wrap {
-          padding-left: 24px;
-          padding-right: 24px;
-        }
-      }
-    </style>
   </body>
 </html>

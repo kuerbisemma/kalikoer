@@ -7,215 +7,109 @@ interface Props {
 
 const { language = 'de' } = Astro.props;
 const t = getTranslations(language);
+
+// Bilder in derselben Reihenfolge wie die Einträge in den Sprachdateien.
+const images = [
+  [
+    { src: '/images/kalikoer_konzert_2026-07.jpg', alt: 'Are you still listening?' },
+    { src: '/images/kalikoer_26.07_Gottesdienst Fischen.jpg', alt: 'Plakat Salva me in Fischen' }
+  ],
+  [
+    { src: '/images/archiv_2025-12_orgelmatinee.jpg', alt: 'Orgelmatinee Dezember 2025' },
+    { src: '/images/archiv_2025-12_seeweihnacht.jpg', alt: 'Seeweihnacht Immenstadt 2025' },
+    { src: '/images/archiv_2025-09_spende.jpg', alt: 'Spende an IG OMa e.V. und Allgäu Hospiz' },
+    { src: '/images/archiv_2025-09_konzert.jpg', alt: 'Konzerte September 2025' }
+  ]
+];
 ---
 
 <div class="archive-section">
-  <div class="year-group">
-    <div class="year-label">{t.archiv.years[0].year}</div>
-    <div class="archive-grid">
-      <div class="archive-card poster">
-        <div class="card-img">
-          <img src="/images/kalikoer_konzert_2026-07.jpg" alt="Are you still listening?" class="lightbox-trigger" />
-        </div>
-        <div class="card-body">
-          <div class="card-date">{t.archiv.years[0].items[0].date}</div>
-          <div class="card-title">{t.archiv.years[0].items[0].title}</div>
-          <p class="card-desc">{t.archiv.years[0].items[0].desc}</p>
-          <span class="card-tag">{t.archiv.years[0].items[0].tag}</span>
-        </div>
+  {t.archiv.years.map((year, yearIndex) => (
+    <section class="year-group">
+      <h2 class="year-label rv">{year.year}</h2>
+      <div class="archive-grid">
+        {year.items.map((item, itemIndex) => {
+          const image = images[yearIndex]?.[itemIndex];
+          return (
+            <article class="archive-card rv" style={`transition-delay: ${(itemIndex % 3) * 0.12}s`}>
+              {image && (
+                <div class="card-img">
+                  <img src={image.src} alt={image.alt} class="lightbox-trigger" loading="lazy" />
+                </div>
+              )}
+              <div class="card-body">
+                <div class="card-date">{item.date}</div>
+                <h3 class="card-title">{item.title}</h3>
+                <p class="card-desc">{item.desc}</p>
+                <span class="card-tag">{item.tag}</span>
+              </div>
+            </article>
+          );
+        })}
       </div>
-
-      <div class="archive-card poster">
-        <div class="card-img">
-          <img src="/images/kalikoer_26.07_Gottesdienst Fischen.jpg" alt="Plakat Salva me in Fischen" class="lightbox-trigger" />
-        </div>
-        <div class="card-body">
-          <div class="card-date">{t.archiv.years[0].items[1].date}</div>
-          <div class="card-title">{t.archiv.years[0].items[1].title}</div>
-          <p class="card-desc">{t.archiv.years[0].items[1].desc}</p>
-          <span class="card-tag">{t.archiv.years[0].items[1].tag}</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="year-group">
-    <div class="year-label">{t.archiv.years[1].year}</div>
-    <div class="archive-grid">
-
-
-      <div class="archive-card poster">
-        <div class="card-img">
-          <img src="/images/archiv_2025-12_orgelmatinee.jpg" alt="Orgelmatinee Dezember 2025" class="lightbox-trigger" />
-        </div>
-        <div class="card-body">
-          <div class="card-date">{t.archiv.years[1].items[0].date}</div>
-          <div class="card-title">{t.archiv.years[1].items[0].title}</div>
-          <p class="card-desc">{t.archiv.years[1].items[0].desc}</p>
-          <span class="card-tag">{t.archiv.years[1].items[0].tag}</span>
-        </div>
-      </div>
-
-      <div class="archive-card poster">
-        <div class="card-img">
-          <img src="/images/archiv_2025-12_seeweihnacht.jpg" alt="Seeweihnacht Immenstadt 2025" class="lightbox-trigger" />
-        </div>
-        <div class="card-body">
-          <div class="card-date">{t.archiv.years[1].items[1].date}</div>
-          <div class="card-title">{t.archiv.years[1].items[1].title}</div>
-          <p class="card-desc">{t.archiv.years[1].items[1].desc}</p>
-          <span class="card-tag">{t.archiv.years[1].items[1].tag}</span>
-        </div>
-      </div>
-
-      <div class="archive-card poster">
-        <div class="card-img">
-          <img src="/images/archiv_2025-09_spende.jpg" alt="Spende an IG OMa e.V. und Allgäu Hospiz" class="lightbox-trigger" />
-        </div>
-        <div class="card-body">
-          <div class="card-date">{t.archiv.years[1].items[2].date}</div>
-          <div class="card-title">{t.archiv.years[1].items[2].title}</div>
-          <p class="card-desc">{t.archiv.years[1].items[2].desc}</p>
-          <span class="card-tag">{t.archiv.years[1].items[2].tag}</span>
-        </div>
-      </div>
-
-      <div class="archive-card poster">
-        <div class="card-img">
-          <img src="/images/archiv_2025-09_konzert.jpg" alt="Konzerte September 2025" class="lightbox-trigger" />
-        </div>
-        <div class="card-body">
-          <div class="card-date">{t.archiv.years[1].items[3].date}</div>
-          <div class="card-title">{t.archiv.years[1].items[3].title}</div>
-          <p class="card-desc">{t.archiv.years[1].items[3].desc}</p>
-          <span class="card-tag">{t.archiv.years[1].items[3].tag}</span>
-        </div>
-      </div>
-    </div>
-  </div>
+    </section>
+  ))}
 </div>
 
 <style>
   .archive-section {
-    padding: 72px 40px 100px;
-    max-width: 1100px;
-    margin: 0 auto;
+    padding: var(--sec) var(--pad);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(64px, 8vw, 104px);
   }
 
-  .year-group { margin-bottom: 64px; }
+  .year-group { width: 100%; max-width: var(--wrap); margin: 0 auto; }
 
   .year-label {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--slate);
-    margin-bottom: 18px;
+    margin-bottom: clamp(28px, 4vw, 48px);
+    padding-top: 16px;
+    border-top: 4px solid var(--teal);
+    font-weight: 900;
+    font-size: clamp(56px, 9vw, 128px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--teal);
   }
 
   .archive-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 48px 40px;
   }
 
-  .archive-card {
-    background: var(--white);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 4px 20px rgba(0,0,0,.07);
-    transition: transform .28s, box-shadow .28s;
-  }
-
-  .archive-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 28px rgba(0,0,0,.12);
-  }
-
-  .archive-card.poster .card-img { aspect-ratio: 3/4; }
-  .archive-card.photo .card-img { aspect-ratio: 4/3; }
-  .archive-card.wide { grid-column: span 2; }
-  .archive-card.wide .card-img { aspect-ratio: 16/7; }
-
-  .card-img {
-    overflow: hidden;
-    flex-shrink: 0;
-  }
+  .archive-card { display: flex; flex-direction: column; gap: 18px; }
+  .card-img { overflow: hidden; background: var(--mint); }
 
   .card-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     display: block;
-    transition: transform .4s ease;
+    width: 100%;
+    aspect-ratio: 1414 / 2000;
+    object-fit: cover;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
   }
 
-  .archive-card:hover .card-img img { transform: scale(1.04); }
-
-  .card-body {
-    padding: 24px 26px 28px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  .card-date {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 8px;
-  }
+  .card-img:hover img { transform: scale(1.05); }
+  .card-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .card-date { font-weight: 800; font-size: 17px; text-transform: uppercase; color: var(--teal); }
 
   .card-title {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--dark);
-    margin-bottom: 10px;
-    line-height: 1.3;
+    font-weight: 900;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.1;
+    text-transform: uppercase;
   }
 
-  .card-desc {
-    font-size: 0.9rem;
-    color: #666;
-    line-height: 1.65;
-    flex: 1;
-  }
+  .card-desc { font-size: 18px; color: var(--muted); }
 
   .card-tag {
-    display: inline-block;
-    margin-top: 16px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    margin-top: 4px;
+    padding: 6px 14px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 800;
+    font-size: 15px;
     text-transform: uppercase;
-    padding: 5px 12px;
-    border-radius: 20px;
-    background: var(--white);
-    color: var(--slate);
-    align-self: flex-start;
-  }
-
-  @media (max-width: 900px) {
-    .archive-section { padding-left: 24px; padding-right: 24px; }
-    .archive-grid { grid-template-columns: 1fr 1fr; }
-    .archive-card.wide { grid-column: span 2; }
-
-    .card-img {
-      width: calc(100% + 48px);
-      max-width: none;
-      margin-left: -24px;
-      margin-right: -24px;
-      border-radius: 0;
-    }
-  }
-
-  @media (max-width: 580px) {
-    .archive-grid { grid-template-columns: 1fr; }
-    .archive-card.wide { grid-column: span 1; }
-    .archive-card.wide .card-img { aspect-ratio: 4/3; }
   }
 </style>

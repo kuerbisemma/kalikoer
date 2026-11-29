@@ -1,0 +1,59 @@
+---
+import { getTranslations, type Language } from '../../i18n';
+
+interface Props {
+  language?: Language;
+}
+
+const { language = 'de' } = Astro.props;
+const t = getTranslations(language);
+---
+
+<section id="das-sind-wir" class="block block--dark">
+  <div class="wrap about">
+    <div class="about__head rv">
+      <span class="kicker kicker--yellow">{t.index.conductor.tag}</span>
+      <h2 class="display display--col">{t.index.conductor.title}</h2>
+      <img src="/images/kalikoer_johannes.jpg" alt={t.index.conductor.imageAlt} class="lightbox-trigger" width="880" height="683" loading="lazy" />
+    </div>
+    <div class="about__text rv" style="transition-delay: .15s">
+      <p>{t.index.conductor.p1}</p>
+      <p>{t.index.conductor.p1b}</p>
+      <p>{t.index.conductor.p2}</p>
+    </div>
+  </div>
+</section>
+
+<section id="gemeinschaft" class="block block--yellow">
+  <div class="wrap about">
+    <div class="about__text rv">
+      <span class="kicker">{t.index.community.tag}</span>
+      <h2 class="display display--col">{t.index.community.title}</h2>
+      <p>{t.index.community.p1}</p>
+      <p>{t.index.community.p2}</p>
+      <p><strong>{t.index.community.p3}</strong></p>
+    </div>
+    <img
+      src="/images/kalikoer_gemeinsam.jpg"
+      alt={t.index.community.imageAlt}
+      class="about__photo lightbox-trigger rv"
+      style="transition-delay: .15s"
+      width="1024"
+      height="878"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 48px clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .about__head, .about__text { display: flex; flex-direction: column; gap: 20px; }
+  .about__head img { display: block; width: 100%; height: auto; margin-top: 4px; }
+  .about__photo { display: block; width: 100%; height: auto; align-self: center; box-shadow: 0 0 0 4px var(--dark); }
+</style>

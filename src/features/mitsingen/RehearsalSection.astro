@@ -1,0 +1,71 @@
+---
+import { getTranslations, type Language } from '../../i18n';
+
+interface Props {
+  language?: Language;
+}
+
+const { language = 'de' } = Astro.props;
+const t = getTranslations(language);
+const points = t.index.rehearsal.points;
+const rows = [
+  { label: t.mitsingen.labels.when, value: t.index.rehearsal.cardTime, strong: true },
+  { label: t.mitsingen.labels.where, value: points[0] },
+  { label: t.mitsingen.labels.included, value: points[1] },
+  { label: t.mitsingen.labels.home, value: points[2] }
+];
+---
+
+<section id="probe" class="block block--white">
+  <div class="wrap--narrow rehearsal">
+    <h2 class="display display--m display--teal rehearsal__title rv">{t.mitsingen.rehearsalTitle}</h2>
+
+    <dl class="rehearsal__list rv" style="transition-delay: .15s">
+      {rows.map((row) => (
+        <div>
+          <dt>{row.label}</dt>
+          <dd class:list={[{ 'is-strong': row.strong }]}>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <a href="#kontakt" class="btn rehearsal__cta">
+      {t.index.rehearsal.cta}
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .rehearsal { display: flex; flex-direction: column; gap: clamp(36px, 4vw, 48px); }
+  .rehearsal__title { text-align: center; }
+  .rehearsal__cta { align-self: center; }
+  .rehearsal__list { border-bottom: 4px solid var(--teal); }
+
+  .rehearsal__list div {
+    padding: 24px 0;
+    border-top: 4px solid var(--teal);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 32px;
+  }
+
+  .rehearsal__list dt {
+    flex: none;
+    width: 200px;
+    font-weight: 900;
+    font-size: clamp(18px, 1.6vw, 22px);
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .rehearsal__list dd { flex: 1 1 280px; font-size: clamp(20px, 1.8vw, 24px); }
+
+  .rehearsal__list dd.is-strong {
+    font-weight: 900;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+</style>

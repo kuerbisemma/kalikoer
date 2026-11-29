@@ -3,105 +3,120 @@ import { getTranslations, type Language } from '../i18n';
 
 interface Props {
   language?: Language;
+  languageBasePath?: string;
 }
 
-const { language = 'de' } = Astro.props;
+const { language = 'de', languageBasePath = '/' } = Astro.props;
 const t = getTranslations(language);
+const prefix = language === 'allg' ? '/allg' : '';
 const homeHref = language === 'allg' ? '/allg.html' : '/index.html';
-const galeryHref = language === 'allg' ? '/allg/galerie.html' : '/galerie.html';
-const partnerHref = language === 'allg' ? '/allg/partner.html' : '/partner.html';
-const archiveHref = language === 'allg' ? '/allg/archiv.html' : '/archiv.html';
-const imprintHref = language === 'allg' ? '/allg/impressum.html' : '/impressum.html';
-const dataProtectionHref = language === 'allg' ? '/allg/Datenschutz.html' : '/Datenschutz.html';
+const joinHref = `${prefix}/mitsingen.html`;
+const galleryHref = `${prefix}/galerie.html`;
+const partnerHref = `${prefix}/partner.html`;
+const archiveHref = `${prefix}/archiv.html`;
+const imprintHref = `${prefix}/impressum.html`;
+const dataProtectionHref = `${prefix}/Datenschutz.html`;
+const dePath = languageBasePath === '/' ? '/index.html' : `${languageBasePath}.html`;
+const allgPath = languageBasePath === '/' ? '/allg.html' : `/allg${languageBasePath}.html`;
 ---
 
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="logo">
-        <img src="/images/logo.png" alt="kalikoer" class="footer-logo-img" />
-      </div>
+<footer class="site-footer">
+  <div class="site-footer__grid">
+    <div class="site-footer__brand">
+      <a href={`${homeHref}#home`} aria-label={t.footer.home}>
+        <img src="/images/logo.png" alt="kalikoer" width="835" height="186" loading="lazy" />
+      </a>
       <p>{t.footer.brandText}</p>
-    </div>
-    <div class="footer-col">
-      <h4>{t.footer.navigation}</h4>
-      <ul>
-        <li><a href={`${homeHref}#home`}>{t.footer.home}</a></li>
-        <li><a href={`${homeHref}#das-sind-wir`}>{t.footer.about}</a></li>
-        <li><a href={`${homeHref}#probe`}>{t.footer.rehearsal}</a></li>
-        <li><a href={`${homeHref}#termine`}>{t.footer.events}</a></li>
-        <li><a href={galeryHref}>{t.footer.gallery}</a></li>
-        <li><a href={partnerHref}>{t.footer.partner}</a></li>
-        <li><a href={archiveHref}>{t.footer.archive}</a></li>
-        <li><a href={`${homeHref}#kontakt`}>{t.footer.contact}</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>{t.footer.contact}</h4>
       <address>
-        <a href="mailto:info@kalikoer.com">info@kalikoer.com</a><br/>
-        <a href="tel:+4915128287264">+49 (0) 151 28287264</a><br/><br/>
-        Kalvarienbergstr. 27<br/>
-        87509 Immenstadt im Allgäu<br/><br/>
-        <a href="https://www.instagram.com/kalikoer" target="_blank" rel="noopener">{t.footer.instagram}</a>
+        Kalvarienbergstr. 27<br />
+        87509 Immenstadt im Allgäu<br />
+        <a href="mailto:info@kalikoer.com">info@kalikoer.com</a><br />
+        <a href="tel:+4915128287264">+49 (0) 151 28287264</a>
       </address>
     </div>
+
+    <nav class="site-footer__col" aria-label={t.footer.listen}>
+      <h2>{t.footer.listen}</h2>
+      <a href={`${homeHref}#termine`} data-concert-link={`${homeHref}#schon-gesungen`}>{t.footer.concerts}</a>
+      <a href={`${homeHref}#audio-beispiele`}>{t.footer.audio}</a>
+      <a href={archiveHref}>{t.footer.archive}</a>
+    </nav>
+
+    <nav class="site-footer__col" aria-label={t.footer.choir}>
+      <h2>{t.footer.choir}</h2>
+      <a href={`${homeHref}#gemeinsam`}>{t.footer.about}</a>
+      <a href={galleryHref}>{t.footer.gallery}</a>
+      <a href={joinHref}>{t.footer.join}</a>
+      <a href={partnerHref}>{t.footer.partner}</a>
+    </nav>
+
+    <nav class="site-footer__col" aria-label={t.footer.stay}>
+      <h2>{t.footer.stay}</h2>
+      <a href="https://www.instagram.com/kalikoer" target="_blank" rel="noopener">{t.footer.instagram}</a>
+      <a href={`${homeHref}#newsletter`}>Newsletter</a>
+      <a href={`${joinHref}#kontakt`}>{t.footer.contact}</a>
+      <a href="https://buymeacoffee.com/kalikoer" target="_blank" rel="noopener noreferrer" class="site-footer__support" aria-label={t.index.hero.supportAria}>{t.footer.support}</a>
+    </nav>
   </div>
-  <div class="footer-bottom">
-    <span>© 2026 Kalikoer</span>
-    <div class="footer-bottom-links">
-      <a href={homeHref}>{t.footer.home}</a>
-      <a href={dataProtectionHref}>{t.footer.dataProtection}</a>
+
+  <div class="site-footer__bottom">
+    <div class="site-footer__row">
+      <a href={dePath} class:list={[{ 'is-active': language === 'de' }]}>{t.languageChooser.de}</a>
+      <a href={allgPath} class:list={[{ 'is-active': language === 'allg' }]}>{t.languageChooser.allg}</a>
+    </div>
+    <div class="site-footer__row">
+      <span>© 2026 Kalikoer</span>
       <a href={imprintHref}>{t.footer.imprint}</a>
+      <a href={dataProtectionHref}>{t.footer.dataProtection}</a>
     </div>
   </div>
 </footer>
 
-  <style>
-    footer {
-      background: var(--dark);
-      color: rgba(255,255,255,.7);
-      padding: 60px 40px 30px;
-    }
+<style>
+  .site-footer {
+    padding: 88px var(--pad) 48px;
+    background: var(--teal);
+    color: var(--white);
+    font-size: clamp(17px, 1.3vw, 19px);
+  }
 
-    .footer-grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
-    }
+  .site-footer__grid {
+    max-width: var(--wrap);
+    margin: 0 auto 56px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 40px 64px;
+  }
 
-    .footer-brand .logo { color: var(--white); margin-bottom: 16px; }
-    .footer-brand p { font-size: 14px; line-height: 1.7; }
-    .footer-col h4 { color: var(--white); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 18px; font-weight: 700; }
-    .footer-col ul { list-style: none; }
-    .footer-col ul li { margin-bottom: 10px; }
-    .footer-col ul li a { font-size: 14px; transition: color .2s; color: inherit; text-decoration: none; }
-    .footer-col ul li a:hover { color: var(--white); }
-    .footer-col address { font-style: normal; font-size: 14px; line-height: 1.8; }
-    .footer-col address a { color: inherit; text-decoration: none; }
+  .site-footer__brand { display: flex; flex-direction: column; gap: 16px; }
+  .site-footer__brand img { display: block; width: auto; height: 34px; filter: brightness(0) invert(1); }
+  .site-footer__brand address { font-style: normal; }
 
-    .footer-bottom {
-      max-width: 1100px;
-      margin: 0 auto;
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
+  .site-footer__col { display: flex; flex-direction: column; gap: 2px; }
 
-    .footer-bottom-links { display: flex; gap: 24px; }
-    .footer-bottom-links a { color: inherit; text-decoration: none; }
-    .footer-bottom-links a:hover { color: var(--white); }
+  .site-footer__col h2 {
+    font-weight: 900;
+    font-size: clamp(19px, 1.5vw, 21px);
+    text-transform: uppercase;
+  }
 
-    .footer-logo-img { height: 44px; width: auto; filter: brightness(0) invert(1); }
+  .site-footer a { transition: color .2s ease; }
+  .site-footer a:hover { color: var(--yellow); }
+  .site-footer__col a { min-height: 44px; display: flex; align-items: center; }
+  .site-footer__support { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 
-    @media (max-width: 900px) {
-      .footer-grid { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-    }
-  </style>
+  .site-footer__bottom {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 4px solid var(--white);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+  }
+
+  .site-footer__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+  .site-footer__row a, .site-footer__row span { min-height: 44px; display: flex; align-items: center; }
+  .site-footer__row a.is-active { font-weight: 800; text-decoration: underline; text-underline-offset: 5px; }
+</style>

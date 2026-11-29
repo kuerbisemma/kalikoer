@@ -9,7 +9,7 @@ const { language = 'de' } = Astro.props;
 const t = getTranslations(language);
 ---
 
-<div class="datenschutz-content">
+<div class="datenschutz-content legal">
   <h2>{t.datenschutz.headings.h1}</h2>
   <p>
     {t.datenschutz.text.intro}<br />
@@ -66,47 +66,3 @@ const t = getTranslations(language);
     {t.datenschutz.text.p8}
   </p>
 </div>
-
-<style>
-  .datenschutz-content {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 64px 40px 100px;
-  }
-
-  .datenschutz-content h2 {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: var(--teal);
-    margin: 40px 0 8px;
-    letter-spacing: .3px;
-  }
-
-  .datenschutz-content h2:first-child { margin-top: 0; }
-  .datenschutz-content p { color: #555; margin-bottom: 8px; }
-
-  .datenschutz-content ul {
-    color: #555;
-    padding-left: 20px;
-    margin-bottom: 8px;
-  }
-
-  .datenschutz-content ul li { margin-bottom: 4px; }
-
-  .datenschutz-content a {
-    color: var(--teal);
-    text-decoration: none;
-  }
-
-  .datenschutz-content a:hover { text-decoration: underline; }
-
-  hr.divider {
-    border: none;
-    border-top: 1px solid #e0dbd5;
-    margin: 48px 0;
-  }
-
-  @media (max-width: 900px) {
-    .datenschutz-content { padding-left: 24px; padding-right: 24px; }
-  }
-</style>

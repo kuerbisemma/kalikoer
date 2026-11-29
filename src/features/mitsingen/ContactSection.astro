@@ -1,0 +1,79 @@
+---
+import { getTranslations, type Language } from '../../i18n';
+
+interface Props {
+  language?: Language;
+}
+
+const { language = 'de' } = Astro.props;
+const t = getTranslations(language);
+const highlight = (t.index.contact as { highlight?: string }).highlight;
+---
+
+<section id="kontakt" class="block block--white">
+  <div class="wrap contact">
+    <div class="contact__intro rv">
+      <span class="kicker kicker--teal">{t.index.contact.tag}</span>
+      <h2 class="display display--col display--teal">{t.index.contact.title}</h2>
+      {highlight && <p class="lead"><strong>{highlight}</strong></p>}
+      <p class="lead">{t.index.contact.text}</p>
+      <p>
+        <a href="mailto:info@kalikoer.com">info@kalikoer.com</a><br />
+        <a href="tel:+4915128287264">+49 (0) 151 28287264</a>
+      </p>
+    </div>
+
+    <form class="contact__form rv" style="transition-delay: .15s" action="https://formspree.io/f/xlgwpdqg" method="POST">
+      <div class="field">
+        <label for="name">{t.index.contact.form.name}</label>
+        <input type="text" id="name" name="name" placeholder={t.index.contact.form.namePlaceholder} autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="email">{t.index.contact.form.email}</label>
+        <input type="email" id="email" name="email" placeholder={t.index.contact.form.emailPlaceholder} autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="stimme">{t.index.contact.form.voice}</label>
+        <select id="stimme" name="stimme">
+          <option value="">{t.index.contact.form.voicePlaceholder}</option>
+          <option value="tenor">Tenor</option>
+          <option value="bass">Bass</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nachricht">{t.index.contact.form.message}</label>
+        <textarea id="nachricht" name="message" placeholder={t.index.contact.form.messagePlaceholder}></textarea>
+      </div>
+      <label class="contact__check" for="datenschutz">
+        <input type="checkbox" id="datenschutz" name="datenschutz" value="akzeptiert" required />
+        <span>{t.index.contact.form.privacy}</span>
+      </label>
+      <button type="submit" class="btn btn--teal contact__submit">{t.index.contact.form.submit}</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 48px clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .contact__intro { display: flex; flex-direction: column; gap: 20px; }
+  .contact__intro a { color: var(--teal); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+  .contact__form { display: flex; flex-direction: column; gap: 24px; }
+
+  .contact__check {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 16px;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .contact__check input { flex: none; width: 24px; height: 24px; accent-color: var(--teal); }
+  .contact__submit { align-self: flex-start; padding: 0 44px; }
+</style>

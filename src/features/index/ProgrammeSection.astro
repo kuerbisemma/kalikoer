@@ -1,0 +1,66 @@
+---
+import { getTranslations, type Language } from '../../i18n';
+
+interface Props {
+  language?: Language;
+}
+
+const { language = 'de' } = Astro.props;
+const t = getTranslations(language);
+const archiveHref = language === 'allg' ? '/allg/archiv.html' : '/archiv.html';
+---
+
+<section id="schon-gesungen" class="block block--teal">
+  <div class="wrap programmes">
+    <h2 class="display display--m programmes__title rv">{t.index.programmes.title}</h2>
+
+    <div class="programmes__grid">
+      {t.index.programmes.items.map((item, index) => (
+        <article class="programme rv" style={`transition-delay: ${index * 0.15}s`}>
+          <div class="programme__poster">
+            <img src={item.image} alt={item.alt} class="lightbox-trigger" loading="lazy" />
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.meta}</p>
+        </article>
+      ))}
+    </div>
+
+    <a href={archiveHref} class="arrow-link arrow-link--yellow programmes__link">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+      {t.index.programmes.link}
+    </a>
+  </div>
+</section>
+
+<style>
+  .programmes { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 56px); }
+  .programmes__title { text-align: center; }
+  .programmes__link { align-self: center; }
+
+  .programmes__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 40px;
+  }
+
+  .programme { display: flex; flex-direction: column; gap: 6px; }
+  .programme__poster { margin-bottom: 14px; overflow: hidden; }
+
+  .programme__poster img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1414 / 2000;
+    object-fit: cover;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .programme__poster:hover img { transform: scale(1.05); }
+
+  .programme h3 {
+    font-weight: 900;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+</style>

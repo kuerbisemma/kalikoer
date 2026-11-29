@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../features/mitsingen/HeroSection.astro';
+import RehearsalSection from '../../features/mitsingen/RehearsalSection.astro';
+import AboutSection from '../../features/mitsingen/AboutSection.astro';
+import ContactSection from '../../features/mitsingen/ContactSection.astro';
+import { getTranslations } from '../../i18n';
+
+const language = 'allg' as const;
+const t = getTranslations(language);
+---
+
+<BaseLayout
+  title={t.pageMeta.mitsingen.title}
+  description={t.pageMeta.mitsingen.description}
+  canonicalPath="/allg/mitsingen"
+  languageBasePath="/mitsingen"
+  language={language}
+  bodyClass="page-mitsingen"
+  activePage="mitsingen"
+>
+  <HeroSection language={language} />
+  <RehearsalSection language={language} />
+  <AboutSection language={language} />
+  <ContactSection language={language} />
+</BaseLayout>

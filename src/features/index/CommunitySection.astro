@@ -7,60 +7,151 @@ interface Props {
 
 const { language = 'de' } = Astro.props;
 const t = getTranslations(language);
+const prefix = language === 'allg' ? '/allg' : '';
+
+const photos = [
+  { src: '/images/strip/gemeinsam-selfie.jpg', alt: 'Chormitglieder beim gemeinsamen Selfie', width: 1013 },
+  { src: '/images/strip/gemeinsam-essen.jpg', alt: t.index.community.imageAlt, width: 886 },
+  { src: '/images/strip/konzert-erloeserkirche.jpg', alt: 'kalikoer beim Konzert in der Erlöserkirche Immenstadt', width: 1140 },
+  { src: '/images/strip/ausflug-wiese.jpg', alt: 'Selfie mit Chormitgliedern auf einer Wiese vor den Bergen', width: 570 },
+  { src: '/images/strip/konzert-blaichach.jpg', alt: 'Volles Haus beim kalikoer-Konzert in Blaichach', width: 1140 },
+  { src: '/images/strip/gruppe-berge.jpg', alt: 'Gruppenbild von kalikoer vor den Allgäuer Bergen', width: 1013 }
+];
 ---
 
-<section id="gemeinsam">
-  <div class="container">
-    <div class="community-grid">
-      <div class="community-text">
-        <div class="section-tag">{t.index.community.tag}</div>
-        <h2 class="section-heading">{t.index.community.title}</h2>
-        <p>{t.index.community.p1}</p>
-        <p>{t.index.community.p2}</p>
-        <p>{t.index.community.p3}</p>
+<section id="gemeinsam" class="mood">
+  <div class="mood__quote">
+    <div class="wrap rv">
+      <span class="kicker">{t.index.community.tag}</span>
+      <h2 class="mood__headline">{t.index.mood.quote}</h2>
+      <p class="mood__sub">{t.index.mood.sub}</p>
+    </div>
+  </div>
+
+  <div class="mood__strip">
+    <div class="mood__track">
+      {[0, 1].map((round) =>
+        photos.map((photo) => (
+          <img
+            src={photo.src}
+            alt={round === 0 ? photo.alt : ''}
+            aria-hidden={round === 1 ? 'true' : undefined}
+            width={photo.width}
+            height="760"
+            loading="lazy"
+          />
+        ))
+      )}
+    </div>
+  </div>
+
+  <div class="mood__about">
+    <div class="wrap mood__grid">
+      <div class="mood__col rv">
+        <p>{t.index.hero.p1}</p>
+        <p>{t.index.hero.p2}</p>
+        <a href={`${prefix}/galerie.html`} class="arrow-link arrow-link--teal">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+          {t.index.mood.galleryLink}
+        </a>
       </div>
-      <div class="community-img">
-        <img src="/images/kalikoer_gemeinsam.jpg" alt={t.index.community.imageAlt} class="lightbox-trigger" />
+      <div class="mood__col rv" style="transition-delay: .15s">
+        <p>{t.index.community.p1}</p>
+        <div class="mood__conductor">
+          <img src="/images/kalikoer_johannes.jpg" alt={t.index.conductor.imageAlt} width="880" height="683" loading="lazy" />
+          <div>
+            <p>{t.index.mood.conductorQuote}</p>
+            <a href={`${prefix}/mitsingen.html#das-sind-wir`} class="arrow-link arrow-link--teal">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+              {t.index.mood.aboutLink}
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  #gemeinsam { background: var(--white); }
-
-  .community-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
+  .mood__quote {
+    padding: var(--sec) var(--pad) clamp(48px, 5vw, 72px);
+    background: var(--yellow);
+    color: var(--dark);
   }
 
-  .community-text { order: 2; }
-  .community-img { order: 1; }
+  .mood__quote .wrap { display: flex; flex-direction: column; gap: 24px; }
 
-  .community-text p { margin-bottom: 16px; color: #555; }
+  .mood__headline {
+    font-weight: 900;
+    font-size: clamp(28px, 4.2vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
 
-  .community-img {
-    border-radius: 12px;
+  .mood__sub { font-weight: 600; font-size: clamp(20px, 2vw, 26px); }
+
+  .mood__strip {
     overflow: hidden;
-    aspect-ratio: 4/3;
+    background: linear-gradient(180deg, var(--yellow) 50%, var(--white) 50%);
   }
 
-  .community-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mood__track {
+    display: flex;
+    width: max-content;
+    animation: mood-run 70s linear infinite;
+  }
 
-  @media (max-width: 900px) {
-    .community-grid { grid-template-columns: 1fr; }
-    .community-text { order: 1; }
-    .community-img { order: 2; }
-    .community-img { aspect-ratio: 16/9; }
+  .mood__track:hover { animation-play-state: paused; }
 
-    .community-img {
-      width: calc(100% + 48px);
-      max-width: none;
-      margin-left: -24px;
-      margin-right: -24px;
-      border-radius: 0;
-    }
+  .mood__track img {
+    flex: none;
+    display: block;
+    width: auto;
+    max-width: none;
+    height: clamp(240px, 26vw, 380px);
+    margin-right: clamp(12px, 1.4vw, 20px);
+  }
+
+  .mood__about { padding: clamp(56px, 6vw, 72px) var(--pad) var(--sec); background: var(--white); }
+
+  .mood__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    gap: 40px clamp(40px, 7vw, 96px);
+    align-items: start;
+  }
+
+  .mood__col { display: flex; flex-direction: column; gap: 20px; }
+  .mood__col > .arrow-link { align-self: flex-start; }
+
+  .mood__conductor {
+    padding-top: 24px;
+    border-top: 4px solid var(--teal);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px 28px;
+  }
+
+  .mood__conductor img {
+    flex: none;
+    display: block;
+    width: 136px;
+    height: 136px;
+    object-fit: cover;
+    object-position: 62% 30%;
+  }
+
+  .mood__conductor div { flex: 1 1 240px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+  @keyframes mood-run {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mood__strip { overflow-x: auto; }
+    .mood__track { animation: none; }
   }
 </style>

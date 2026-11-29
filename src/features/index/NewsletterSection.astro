@@ -1,128 +1,82 @@
-<section id="instagram">
-  <div class="container">
-    <div class="newsletter-content">
-      <div class="section-tag">Newsletter</div>
-      <h2 class="section-heading">Bleib auf dem Laufenden.</h2>
-      <p>Mit unserem Newsletter verpasst du keine Konzerte, Termine oder Specials mehr. Du wirst maximal 3-4 mal im Jahr von uns hören, nicht öfter – versprochen 😉 </p>
+<section id="newsletter" class="block block--dark">
+  <div class="newsletter rv">
+    <h2 class="display display--m">Bleib auf dem Laufenden.</h2>
+    <p class="lead">Mit unserem Newsletter verpasst du keine Konzerte, Termine oder Specials mehr. Du wirst maximal 3-4 mal im Jahr von uns hören, nicht öfter – versprochen 😉 </p>
 
-      <form class="newsletter-form" id="newsletter-form">
-        <div class="form-group">
-          <input
-            type="email"
-            id="newsletter-email"
-            name="EMAIL"
-            autocomplete="email"
-            placeholder="Gib hier deine E-Mail an."
-            required
-          />
-        </div>
+    <form class="newsletter-form" id="newsletter-form">
+      <label for="newsletter-email">E-Mail-Adresse</label>
+      <div class="newsletter-row">
+        <input
+          type="email"
+          id="newsletter-email"
+          name="EMAIL"
+          autocomplete="email"
+          placeholder="Gib hier deine E-Mail an."
+          required
+        />
+        <button type="submit" class="btn btn-submit">Anmelden</button>
+      </div>
 
-        <button type="submit" class="btn-submit">Anmelden</button>
+      <p class="form-message" id="form-message" style="display: none;"></p>
 
-        <p class="form-message" id="form-message" style="display: none;"></p>
+      <p class="newsletter-privacy">
+        Indem du das Formular absendest, erklärst du dich einverstanden, dass die von dir angegebenen persönlichen Informationen an Brevo übertragen werden gemäß der
+        <a href="https://www.brevo.com/de/legal/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Brevo.</a>
+      </p>
 
-        <p class="newsletter-privacy">
-          Indem du das Formular absendest, erklärst du dich einverstanden, dass die von dir angegebenen persönlichen Informationen an Brevo übertragen werden gemäß der
-          <a href="https://www.brevo.com/de/legal/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Brevo.</a>
-        </p>
-
-        <input type="text" name="email_address_check" value="" class="input-hidden" tabindex="-1" autocomplete="off" />
-      </form>
-    </div>
+      <input type="text" name="email_address_check" value="" class="input-hidden" tabindex="-1" autocomplete="off" />
+    </form>
   </div>
 </section>
 
 <style>
-  #instagram {
-    background: var(--white);
-    padding-top: 90px;
-    padding-bottom: 90px;
-  }
-
-  .newsletter-content p {
-    color: #555;
-    margin-bottom: 16px;
-  }
-
-  .newsletter-highlight {
-    font-size: 1.1rem;
-    color: #444;
-    font-weight: 600;
-    margin-bottom: 20px;
+  .newsletter {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
   }
 
   .newsletter-form {
-    margin-top: 8px;
     width: 100%;
+    max-width: 720px;
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
   }
 
-  .newsletter-form form {
-    width: 100%;
-  }
-
-  .form-group {
-    margin-bottom: 22px;
-  }
-
-  label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--dark);
-    letter-spacing: .5px;
-  }
-
-  input[type=email] {
-    width: 100%;
-    padding: 12px 16px;
-    border: 1.5px solid #ddd;
-    border-radius: 8px;
-    font-size: 15px;
-    font-family: inherit;
-    background: var(--white);
-    color: var(--text);
-    transition: border-color .2s;
-  }
-
-  input[type=email]:focus {
-    outline: none;
-    border-color: var(--teal);
-  }
-
-  .btn-submit {
-    width: 30%;
-    min-width: 180px;
-    text-align: center;
-    background: var(--teal);
-    color: var(--white);
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 1px;
-    padding: 14px 40px;
-    border: none;
-    border-radius: 40px;
-    cursor: pointer;
-    transition: background .2s, transform .2s;
+  .newsletter-form label {
+    font-weight: 800;
+    font-size: 17px;
     text-transform: uppercase;
+    color: var(--yellow);
   }
 
-  .btn-submit:hover {
-    background: #1a3d4d;
-    transform: translateY(-2px);
+  .newsletter-row { display: flex; flex-wrap: wrap; gap: 16px; }
+
+  .newsletter-row input[type=email] {
+    flex: 1 1 280px;
+    min-height: 64px;
+    padding: 0 4px;
+    border: none;
+    border-bottom: 4px solid var(--yellow);
+    border-radius: 0;
+    background: none;
+    font-size: clamp(20px, 1.8vw, 24px);
+    color: var(--white);
   }
 
-  .newsletter-privacy {
-    margin-top: 18px;
-    font-size: 13px;
-    color: #666;
-    line-height: 1.6;
-  }
+  .newsletter-row input[type=email]::placeholder { color: #9DB1BB; }
+  .newsletter-row input[type=email]:focus { outline: none; border-bottom-color: var(--white); }
+  .newsletter-row .btn { min-height: 64px; }
 
-  .newsletter-privacy a {
-    color: var(--teal);
-    text-decoration: underline;
-  }
+  .newsletter-privacy { font-size: 16px; line-height: 1.5; color: #C9D6DB; }
+  .newsletter-privacy a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 
   .input-hidden {
     position: absolute;
@@ -132,41 +86,14 @@
   }
 
   .form-message {
-    margin-top: 12px;
-    font-size: 14px;
-    line-height: 1.5;
-    padding: 12px;
-    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
-  .form-message.success {
-    color: #155724;
-    background-color: #d4edda;
-    border: 1px solid #c3e6cb;
-  }
-
-  .form-message.error {
-    color: #721c24;
-    background-color: #f8d7da;
-    border: 1px solid #f5c6cb;
-  }
-
-  @media (max-width: 900px) {
-    #instagram {
-      padding-top: 64px;
-      padding-bottom: 64px;
-    }
-
-    #instagram {
-      padding-left: 12px;
-      padding-right: 12px;
-    }
-
-    .btn-submit {
-      width: 30%;
-      min-width: 150px;
-    }
-  }
+  .form-message.success { background: var(--yellow); color: var(--dark); }
+  .form-message.error { background: var(--white); color: #8A1C1C; }
 </style>
 
 <script>

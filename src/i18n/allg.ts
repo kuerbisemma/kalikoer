@@ -18,6 +18,22 @@ const allg = {
     archive: 'Archiv',
     contact: 'Kontakt'
   },
+  nav: {
+    label: 'Hauptmenü',
+    open: 'Menü aufmacha',
+    close: 'Menü zuamacha',
+    instagram: 'kalikoer auf Instagram',
+    concerts: 'Konzerte',
+    audio: 'Hörproba',
+    about: 'Mir san mir',
+    gallery: 'Galerie',
+    join: 'Mitsinga',
+    contact: 'Kontakt',
+    archive: 'Archiv',
+    partner: 'Partner',
+    imprint: 'Impressum',
+    dataProtection: 'Datenschutz'
+  },
   footer: {
     brandText: 'kalikoer isch a junger Chor im Allgäu (Raum Kempten, Immenstadt, Sonthofen). Probt wird am Dienschtig in Immenstadt.',
     navigation: 'Navigation',
@@ -31,7 +47,14 @@ const allg = {
     archive: 'Archiv',
     dataProtection: 'Datenschutz',
     imprint: 'Impressum',
-    instagram: 'Instagram: Kalikör'
+    instagram: 'Instagram: Kalikör',
+    listen: 'Höra',
+    choir: 'Chor',
+    stay: 'Dranbleiba',
+    concerts: 'Konzerte',
+    audio: 'Hörproba',
+    join: 'Mitsinga',
+    support: 'Buy me a coffee'
   },
   cookieBanner: {
     title: 'Mir verwendat Cookies.',
@@ -64,6 +87,10 @@ const allg = {
     galerie: {
       title: 'Galerie – kalikoer Chor in Immenstadt',
       description: 'Galerie vo kalikoer: Bilder vo Konzerte, Auftritte und gemeinsame Momenten des Chors.'
+    },
+    mitsingen: {
+      title: 'Mitsinga – kalikoer Chor in Immenstadt',
+      description: 'Mitsinga bei kalikoer: Prob am Dienschtig um 19:15 Uhr in Immenstadt. Aktuell suacha mir Tenör und Bässe.'
     }
   },
   index: {
@@ -77,7 +104,13 @@ const allg = {
       supportAria: 'kalikoer auf Buy me a coffee unterstütza',
       ctaJoin: 'Luscht auf Mitsinga? Meld di bei üs!',
       ctaAudio: 'Hörproba ahöra',
-      imageAlt: 'kalikoer – Chor in Immenstadt im Allgäu'
+      imageAlt: 'kalikoer – Chor in Immenstadt im Allgäu',
+      lead: 'Pop, Ballada und Klassisches aus Immenstadt – g’sunga mit echter Freid.',
+      nextConcert: 'Nächschtes Konzert',
+      toConcert: 'Zum Konzert',
+      noConcert: 'Grad isch koi Konzert plant',
+      listen: 'Hörproba ahöra',
+      notify: 'Bscheid kriaga, wenn’s nächschte feststoht'
     },
     conductor: {
       tag: 'Mir san mir',
@@ -123,9 +156,40 @@ const allg = {
           text: 'Chor-Konzert zum Advent. Informationa folgat.',
           meta: ['Kirche Maria Heimsuchung, Sonthofen'],
           image: '/images/kalikoer_Konzert_2026-12-12_Shine-little-light.jpg',
-          imageAlt: 'Plakat zum Chorkonzert "Shine little light" am 12. Dezember 2026 in dr Kirche Maria Heimsuchung, Sonthofen'
+          imageAlt: 'Plakat zum Chorkonzert "Shine little light" am 12. Dezember 2026 in dr Kirche Maria Heimsuchung, Sonthofen',
+          isoDate: '2026-12-12',
+          shortDate: 'Sa 12.12.2026 · 19.30 Uhr',
+          kicker: 'Adventskonzert · 12.12.2026',
+          steps: ['Dunkelheit', 'Erwartung', 'Hoffnung'],
+          facts: [
+            { label: 'Wann', value: 'Samschtig, 12. Dezember 2026, 19:30 Uhr · Einlass 19:00 Uhr' },
+            { label: 'Wo', value: 'Kirche Maria Heimsuchung, Sonthofen' },
+            { label: 'Musik', value: 'Werke vo Ola Gjeilo, Philip Stopford, John Rutter u. v. m.' },
+            { label: 'Eintritt', value: 'frei · Spenda willkomma' }
+          ]
         }
       ]
+    },
+    mood: {
+      quote: 'Lehrer treffat auf Archi\u00ADtekta, Physio\u00ADthera\u00ADpeutinna auf Software-Entwickler, Marketing\u00ADprofis auf Hütta\u00ADwirt.',
+      sub: 'Was üs zammaschweißt? D’Begeisterung für d’Musik.',
+      conductorQuote: '„I bin dr Johannes, dr Chorleiter vo kalikoer. Bei üs goht’s vor allem um d’Freid am gemeinsame Singa.“',
+      galleryLink: 'Zur Galerie',
+      aboutLink: 'Meh über üs'
+    },
+    programmes: {
+      title: 'Scho g’sunga.',
+      link: 'Alle Auftritte im Archiv',
+      items: [
+        { title: 'Are you still listening?', meta: 'Juli 2026 · Blaichach und Immenstadt', image: '/images/kalikoer_konzert_2026-07.jpg', alt: 'Plakat zum Konzert „Are you still listening?“ im Juli 2026' },
+        { title: 'Salva me', meta: 'Juli 2026 · St. Verena, Fischen', image: '/images/kalikoer_26.07_Gottesdienst Fischen.jpg', alt: 'Plakat zu „Salva me“ in dr St.-Verena-Kirche in Fischen' },
+        { title: 'Don’t stop me now', meta: 'September 2025 · Oberdorf und Immenstadt', image: '/images/archiv_2025-09_konzert.jpg', alt: 'Plakat zum Konzert „Don’t stop me now“ im September 2025' }
+      ]
+    },
+    join: {
+      title: 'Luscht auf Mitsinga?',
+      text: 'Aktuell suacha mir Tenör und Bässe. Probt wird am Dienschtig um 19:15 Uhr in Immenstadt.',
+      link: 'Alles zum Mitsinga'
     },
     instagram: {
       tag: 'Social Media',
@@ -151,6 +215,12 @@ const allg = {
         submit: 'Senda'
       }
     }
+  },
+  mitsingen: {
+    hero: { title: 'Mitsinga.' },
+    badge: 'Aktuell suacha mir Tenör und Bässe',
+    rehearsalTitle: 'D’Prob.',
+    labels: { when: 'Wann', where: 'Wo', included: 'Dabei', home: 'Für dahoim' }
   },
   archiv: {
     hero: {

@@ -1,12 +1,9 @@
 ---
-import { getTranslations, type Language } from '../../i18n';
+import { type Language } from '../../i18n';
 
 interface Props {
   language?: Language;
 }
-
-const { language = 'de' } = Astro.props;
-const t = getTranslations(language);
 
 const galleryImages = [
   { src: 'kalikoer_Konzert_2026.07.19_Erlöserkirche Immenstadt (3).jpeg', alt: 'Konzert' },
@@ -22,103 +19,43 @@ const galleryImages = [
 ---
 
 <div class="gallery-section">
-  <div class="gallery-container">
-    <div class="masonry-grid">
-      {galleryImages.map((image, index) => (
-        <div class="masonry-item" style={`--item-index: ${index}`}>
-          <img 
-            src={`/images/${image.src}`} 
-            alt={image.alt}
-            class="gallery-image lightbox-trigger"
-          />
-        </div>
-      ))}
-    </div>
+  <div class="masonry-grid">
+    {galleryImages.map((image, index) => (
+      <div class="masonry-item rv" style={`transition-delay: ${(index % 3) * 0.1}s`}>
+        <img
+          src={`/images/${image.src}`}
+          alt={image.alt}
+          class="gallery-image lightbox-trigger"
+          loading={index < 3 ? 'eager' : 'lazy'}
+        />
+      </div>
+    ))}
   </div>
 </div>
 
 <style>
-  .gallery-section {
-    padding: 72px 40px 100px;
-    background: var(--white);
-  }
-
-  .gallery-container {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
+  .gallery-section { padding: var(--sec) var(--pad); background: var(--white); }
 
   .masonry-grid {
-    column-count: 4;
-    column-gap: 24px;
-    column-rule: none;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    columns: 3 320px;
+    column-gap: clamp(12px, 1.6vw, 20px);
   }
 
   .masonry-item {
-    break-inside: avoid;
-    margin-bottom: 24px;
-    border-radius: 14px;
+    margin-bottom: clamp(12px, 1.6vw, 20px);
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0,0,0,.07);
-    transition: transform .28s, box-shadow .28s;
-    cursor: pointer;
-  }
-
-  .masonry-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    break-inside: avoid;
+    background: var(--mint);
   }
 
   .gallery-image {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
-    object-fit: cover;
-    transition: transform .4s ease;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
   }
 
-  .masonry-item:hover .gallery-image {
-    transform: scale(1.04);
-  }
-
-  @media (max-width: 1200px) {
-    .masonry-grid {
-      column-count: 3;
-      column-gap: 20px;
-    }
-
-    .masonry-item {
-      margin-bottom: 20px;
-    }
-  }
-
-  @media (max-width: 900px) {
-    .masonry-grid {
-      column-count: 2;
-      column-gap: 16px;
-    }
-
-    .masonry-item {
-      margin-bottom: 16px;
-    }
-
-    .gallery-section {
-      padding: 60px 24px 80px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .masonry-grid {
-      column-count: 1;
-      column-gap: 12px;
-    }
-
-    .masonry-item {
-      margin-bottom: 12px;
-    }
-
-    .gallery-section {
-      padding: 40px 16px 60px;
-    }
-  }
+  .masonry-item:hover .gallery-image { transform: scale(1.04); }
 </style>

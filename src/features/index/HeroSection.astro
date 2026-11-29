@@ -7,127 +7,156 @@ interface Props {
 
 const { language = 'de' } = Astro.props;
 const t = getTranslations(language);
+const event = t.index.events.cards[0];
 ---
 
-<section class="hero" id="home">
-  <div class="hero-grid">
-    <div class="hero-text">
-      <div class="section-tag">{t.index.hero.tag}</div>
-      <h1>{t.index.hero.title}</h1>
-      <p>{t.index.hero.p1}</p>
-      <p>{t.index.hero.p2}</p>
-      <p class="hero-support">
-        <span aria-hidden="true">☕</span>
-        {t.index.hero.supportText}{' '}
-        <a
-          href="https://buymeacoffee.com/kalikoer"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t.index.hero.supportAria}
-        >
-          {t.index.hero.supportLink}
-        </a>
-      </p>
-      <div class="cta-row">
-        <a href="#kontakt" class="cta">{t.index.hero.ctaJoin}</a>
+<header class="hero" id="home">
+  <picture>
+    <source media="(max-width: 800px)" srcset="/images/hero-konzert-1200.jpg" />
+    <img
+      class="hero__img"
+      data-parallax
+      src="/images/hero-konzert-2400.jpg"
+      alt={t.index.hero.imageAlt}
+      width="2400"
+      height="1600"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__text" data-parallax-fade>
+    <h1 class="display display--l hero__title">{t.index.hero.title}</h1>
+    <p class="hero__lead">{t.index.hero.lead}</p>
+  </div>
+</header>
+
+<section class="next" aria-label={t.index.hero.nextConcert}>
+  <div class="next__inner" data-if-concert>
+    <span class="kicker kicker--yellow">{t.index.hero.nextConcert}</span>
+    <div class="next__row">
+      <div class="next__info">
+        <span class="next__date">{event.shortDate}</span>
+        <span class="next__title">{event.title}</span>
+        <span class="next__place">{event.meta[0]}</span>
       </div>
+      <a href="#termine" class="btn">
+        {t.index.hero.toConcert}
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+      </a>
     </div>
-    <div class="hero-img">
-      <img src="/images/kalikoer_Konzert_2026.07.19_Erlöserkirche Immenstadt (1).jpg" alt={t.index.hero.imageAlt} class="lightbox-trigger" />
+  </div>
+
+  <div class="next__inner" data-if-no-concert>
+    <span class="kicker kicker--yellow">{t.index.hero.noConcert}</span>
+    <div class="next__row">
+      <a href="#audio-beispiele" class="btn">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        {t.index.hero.listen}
+      </a>
+      <a href="#newsletter" class="arrow-link">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        {t.index.hero.notify}
+      </a>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    background: var(--white);
-    padding: 90px 40px;
-  }
-
-  .hero-grid {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-  }
-
-  .hero-text .section-tag { margin-bottom: 10px; }
-
-  .hero-text h1 {
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    font-weight: 800;
-    color: var(--teal);
-    margin-bottom: 28px;
-    line-height: 1.15;
-  }
-
-  .hero-text p { color: #555; margin-bottom: 16px; line-height: 1.8; }
-
-  .hero-text .hero-support {
-    margin-bottom: 0;
-    font-weight: 600;
-    color: var(--dark);
-  }
-
-  .hero-support a {
-    color: var(--teal);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    font-weight: 700;
-  }
-
-  .hero-support a:hover {
-    color: #1a3d4d;
-  }
-
-  .hero-text .cta {
-    display: inline-block;
-    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(620px, calc(62vw + 400px), 100vh);
+    min-height: clamp(620px, calc(62vw + 400px), 100svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     background: var(--teal);
     color: var(--white);
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 1px;
-    padding: 14px 34px;
-    border-radius: 40px;
-    transition: background .2s, transform .2s;
   }
 
-  .hero-text .cta-row {
+  .hero__img {
+    position: absolute;
+    top: -4%;
+    left: 0;
+    width: 100%;
+    height: 112%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 30% 40%;
+    transform: scale(1.06);
+    will-change: transform;
+  }
+
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 35, 43, .6) 0%, rgba(20, 35, 43, 0) 22%, rgba(39, 93, 111, 0) 48%, rgba(39, 93, 111, .86) 72%, var(--teal) 100%);
+  }
+
+  .hero__text {
+    position: relative;
+    padding: 0 var(--pad) 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .hero__title { animation: hero-up 1s cubic-bezier(.2, .7, .2, 1) .15s both; }
+
+  .hero__lead {
+    max-width: 760px;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.4;
+    animation: hero-up 1s cubic-bezier(.2, .7, .2, 1) .4s both;
+  }
+
+  .next {
+    padding: 40px var(--pad) clamp(72px, 8vw, 112px);
+    background: var(--teal);
+    color: var(--white);
+  }
+
+  .next__inner {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: hero-up 1s cubic-bezier(.2, .7, .2, 1) .65s both;
+  }
+
+  .next__row {
+    padding: 32px 0;
+    border-top: 4px solid var(--white);
+    border-bottom: 4px solid var(--white);
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
   }
 
-  .hero-text .cta-row .cta {
-    margin-top: 0;
+  .next__info { display: flex; flex-direction: column; gap: 4px; }
+  .next__date { font-weight: 800; font-size: clamp(20px, 2.2vw, 30px); text-transform: uppercase; }
+
+  .next__title {
+    font-weight: 900;
+    font-size: clamp(36px, 5vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
   }
 
-  .hero-text .cta-secondary {
-    background: transparent;
-    color: var(--teal);
-    border: 2px solid var(--teal);
+  .next__place { padding-top: 6px; font-size: clamp(19px, 1.8vw, 24px); }
+
+  @keyframes hero-up {
+    from { opacity: 0; transform: translateY(48px); }
+    to { opacity: 1; transform: none; }
   }
 
-  .hero-text .cta-secondary:hover {
-    background: rgba(39, 93, 111, 0.08);
-  }
-
-  .hero-text .cta:hover { background: #1a3d4d; transform: translateY(-2px); }
-
-  .hero-img {
-    border-radius: 12px;
-    overflow: hidden;
-    aspect-ratio: 4/3;
-  }
-
-  .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-img { display: none;}
+  @media (prefers-reduced-motion: reduce) {
+    .hero__title, .hero__lead, .next__inner { animation: none; }
   }
 </style>

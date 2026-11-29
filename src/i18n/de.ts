@@ -18,6 +18,22 @@ const de = {
     archive: 'Archiv',
     contact: 'Kontakt'
   },
+  nav: {
+    label: 'Hauptmenü',
+    open: 'Menü öffnen',
+    close: 'Menü schließen',
+    instagram: 'kalikoer auf Instagram',
+    concerts: 'Konzerte',
+    audio: 'Hörproben',
+    about: 'Über uns',
+    gallery: 'Galerie',
+    join: 'Mitsingen',
+    contact: 'Kontakt',
+    archive: 'Archiv',
+    partner: 'Partner',
+    imprint: 'Impressum',
+    dataProtection: 'Datenschutz'
+  },
   footer: {
     brandText: 'kalikoer ist ein junger Chor im Allgäu im Raum Kempten, Immenstadt und Sonthofen. Die Probe findet dienstags in Immenstadt statt.',
     navigation: 'Navigation',
@@ -31,7 +47,14 @@ const de = {
     archive: 'Archiv',
     dataProtection: 'Datenschutz',
     imprint: 'Impressum',
-    instagram: 'Instagram: Kalikoer'
+    instagram: 'Instagram: Kalikoer',
+    listen: 'Hören',
+    choir: 'Chor',
+    stay: 'Dranbleiben',
+    concerts: 'Konzerte',
+    audio: 'Hörproben',
+    join: 'Mitsingen',
+    support: 'Buy me a coffee'
   },
   cookieBanner: {
     title: 'Wir verwenden Cookies.',
@@ -64,6 +87,10 @@ const de = {
     galerie: {
       title: 'Galerie – kalikoer Chor in Immenstadt',
       description: 'Galerie von kalikoer: Bilder von Konzerten, Auftritten und gemeinsamen Momenten des Chors.'
+    },
+    mitsingen: {
+      title: 'Mitsingen – kalikoer Chor in Immenstadt',
+      description: 'Mitsingen bei kalikoer: Probe dienstags um 19:15 Uhr in Immenstadt. Aktuell suchen wir Tenöre und Bässe.'
     }
   },
   index: {
@@ -77,7 +104,13 @@ const de = {
       supportAria: 'kalikoer auf Buy me a coffee unterstützen',
       ctaJoin: 'Interesse am Mitsingen? Melde dich bei uns!',
       ctaAudio: 'Hörproben anhören',
-      imageAlt: 'kalikoer, ein junger Chor aus Immenstadt im Allgäu beim Chorfest 2026 in Immenstadt.'
+      imageAlt: 'kalikoer, ein junger Chor aus Immenstadt im Allgäu, beim Konzert in der Erlöserkirche Immenstadt.',
+      lead: 'Pop, Balladen und Klassisches aus Immenstadt – gesungen mit echter Freude.',
+      nextConcert: 'Nächstes Konzert',
+      toConcert: 'Zum Konzert',
+      noConcert: 'Gerade ist kein Konzert geplant',
+      listen: 'Hörproben anhören',
+      notify: 'Bescheid bekommen, wenn das nächste feststeht'
     },
     conductor: {
       tag: 'Hallo!',
@@ -125,9 +158,40 @@ const de = {
           ],
           meta: ['Kirche Maria Heimsuchung, Sonthofen'],
           image: '/images/kalikoer_Konzert_2026-12-12_Shine-little-light.jpg',
-          imageAlt: 'Plakat zum Chorkonzert "Shine little light" am 12. Dezember 2026 in der Kirche Maria Heimsuchung, Sonthofen'
+          imageAlt: 'Plakat zum Chorkonzert "Shine little light" am 12. Dezember 2026 in der Kirche Maria Heimsuchung, Sonthofen',
+          isoDate: '2026-12-12',
+          shortDate: 'Sa 12.12.2026 · 19.30 Uhr',
+          kicker: 'Adventskonzert · 12.12.2026',
+          steps: ['Dunkelheit', 'Erwartung', 'Hoffnung'],
+          facts: [
+            { label: 'Wann', value: 'Samstag, 12. Dezember 2026, 19:30 Uhr · Einlass 19:00 Uhr' },
+            { label: 'Wo', value: 'Kirche Maria Heimsuchung, Sonthofen' },
+            { label: 'Musik', value: 'Werke von Ola Gjeilo, Philip Stopford, John Rutter u. v. m.' },
+            { label: 'Eintritt', value: 'frei · Spenden willkommen' }
+          ]
         }
       ]
+    },
+    mood: {
+      quote: 'Lehrer treffen auf Archi\u00ADtekten, Physio\u00ADthera\u00ADpeutinnen auf Software-Entwickler, Marketing\u00ADprofis auf Hütten\u00ADwirte.',
+      sub: 'Was uns zusammenschweißt? Die Begeisterung für Musik.',
+      conductorQuote: '„Ich bin Johannes, der Chorleiter von kalikoer. Bei uns steht vor allem die Freude am Miteinandersingen im Mittelpunkt.“',
+      galleryLink: 'Zur Galerie',
+      aboutLink: 'Mehr über uns'
+    },
+    programmes: {
+      title: 'Schon gesungen.',
+      link: 'Alle Auftritte im Archiv',
+      items: [
+        { title: 'Are you still listening?', meta: 'Juli 2026 · Blaichach und Immenstadt', image: '/images/kalikoer_konzert_2026-07.jpg', alt: 'Plakat zum Konzert „Are you still listening?“ im Juli 2026' },
+        { title: 'Salva me', meta: 'Juli 2026 · St. Verena, Fischen', image: '/images/kalikoer_26.07_Gottesdienst Fischen.jpg', alt: 'Plakat zu „Salva me“ in der St.-Verena-Kirche in Fischen' },
+        { title: 'Don’t stop me now', meta: 'September 2025 · Oberdorf und Immenstadt', image: '/images/archiv_2025-09_konzert.jpg', alt: 'Plakat zum Konzert „Don’t stop me now“ im September 2025' }
+      ]
+    },
+    join: {
+      title: 'Lust, mitzusingen?',
+      text: 'Aktuell suchen wir Tenöre und Bässe. Wir proben dienstags um 19:15 Uhr in Immenstadt.',
+      link: 'Alles zum Mitsingen'
     },
     instagram: {
       tag: 'Social Media',
@@ -152,6 +216,12 @@ const de = {
         submit: 'Senden'
       }
     }
+  },
+  mitsingen: {
+    hero: { title: 'Mitsingen.' },
+    badge: 'Aktuell suchen wir Tenöre und Bässe',
+    rehearsalTitle: 'Die Probe.',
+    labels: { when: 'Wann', where: 'Wo', included: 'Dabei', home: 'Für zu Hause' }
   },
   archiv: {
     hero: {

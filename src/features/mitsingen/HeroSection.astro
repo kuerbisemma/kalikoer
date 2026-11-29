@@ -1,0 +1,94 @@
+---
+import { getTranslations, type Language } from '../../i18n';
+
+interface Props {
+  language?: Language;
+}
+
+const { language = 'de' } = Astro.props;
+const t = getTranslations(language);
+const intro = [t.index.rehearsal.intro1, t.index.rehearsal.intro2, t.index.rehearsal.intro3].filter(Boolean).join(' ');
+---
+
+<header class="join-hero">
+  <img
+    class="join-hero__img"
+    data-parallax
+    src="/images/kalikoer_probentag_2026-03.jpg"
+    alt={t.index.rehearsal.imageAlt}
+    width="1536"
+    height="1268"
+    fetchpriority="high"
+  />
+  <div class="join-hero__shade" aria-hidden="true"></div>
+  <h1 class="display display--l join-hero__title" data-parallax-fade>{t.mitsingen.hero.title}</h1>
+</header>
+
+<section class="join-intro">
+  <div class="join-intro__inner">
+    <p>{intro}</p>
+    <span class="join-intro__badge">{t.mitsingen.badge}</span>
+  </div>
+</section>
+
+<style>
+  .join-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(460px, 44vw, 640px);
+    padding: 0 var(--pad) 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--teal);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .join-hero__img {
+    position: absolute;
+    top: -4%;
+    left: 0;
+    width: 100%;
+    height: 112%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 45%;
+    transform: scale(1.06);
+    will-change: transform;
+  }
+
+  .join-hero__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 35, 43, .65) 0%, rgba(20, 35, 43, .1) 26%, rgba(39, 93, 111, .2) 48%, rgba(39, 93, 111, .9) 76%, var(--teal) 100%);
+  }
+
+  .join-hero__title { position: relative; }
+
+  .join-intro {
+    padding: 32px var(--pad) clamp(72px, 8vw, 112px);
+    background: var(--teal);
+    color: var(--white);
+  }
+
+  .join-intro__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+    font-size: clamp(20px, 2vw, 26px);
+  }
+
+  .join-intro__badge {
+    padding: 14px 28px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 900;
+    font-size: clamp(17px, 1.6vw, 21px);
+    text-transform: uppercase;
+  }
+</style>

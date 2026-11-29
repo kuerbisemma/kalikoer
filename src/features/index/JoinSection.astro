@@ -1,0 +1,42 @@
+---
+import { getTranslations, type Language } from '../../i18n';
+
+interface Props {
+  language?: Language;
+}
+
+const { language = 'de' } = Astro.props;
+const t = getTranslations(language);
+const joinHref = language === 'allg' ? '/allg/mitsingen.html' : '/mitsingen.html';
+---
+
+<section id="mitsingen" class="join">
+  <span id="kontakt"></span>
+  <div class="wrap join__band rv">
+    <div class="join__text">
+      <h2 class="display display--s display--teal">{t.index.join.title}</h2>
+      <p class="lead">{t.index.join.text}</p>
+    </div>
+    <a href={joinHref} class="arrow-link arrow-link--teal">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+      {t.index.join.link}
+    </a>
+  </div>
+</section>
+
+<style>
+  .join { padding: clamp(64px, 7vw, 96px) var(--pad); background: var(--white); }
+
+  .join__band {
+    padding: 40px 0;
+    border-top: 4px solid var(--teal);
+    border-bottom: 4px solid var(--teal);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 64px;
+  }
+
+  .join__text { max-width: 760px; display: flex; flex-direction: column; gap: 10px; }
+</style>
