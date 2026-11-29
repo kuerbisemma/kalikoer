@@ -99,8 +99,9 @@ const nextConcertIso = t.index.events.cards[0]?.isoDate ?? '';
       (function () {
         var root = document.documentElement;
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduce && 'IntersectionObserver' in window) {
-          root.classList.add('js');
+        if ('IntersectionObserver' in window) {
+          root.classList.add('io');
+          if (!reduce) { root.classList.add('js'); }
         }
         var iso = root.getAttribute('data-next-concert');
         var end = iso ? new Date(iso + 'T23:59:59') : null;
@@ -149,6 +150,15 @@ const nextConcertIso = t.index.events.cards[0]?.isoDate ?? '';
         var parallax = document.querySelector('[data-parallax]');
         var fade = document.querySelector('[data-parallax-fade]');
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Startseite: Das kleine Logo oben links erscheint erst, wenn das große im Hero unter der Kopfzeile verschwunden ist.
+        var heroLogo = document.querySelector('[data-hero-logo]');
+        if (nav && heroLogo && root.classList.contains('io')) {
+          new IntersectionObserver(function (entries) {
+            nav.classList.toggle('has-logo', !entries[entries.length - 1].isIntersecting);
+          }, { rootMargin: '-72px 0px 0px 0px' }).observe(heroLogo);
+        }
+
         // Auf Touch-Geräten läuft das Scrollen neben dem Skript her; das Mitbewegen würde dort ruckeln.
         var canParallax = !reduce && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)').matches;
         var ticking = false;

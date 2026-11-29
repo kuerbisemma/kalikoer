@@ -25,8 +25,11 @@ const event = t.index.events.cards[0];
   </picture>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__text" data-parallax-fade>
-    <h1 class="display display--l hero__title">
-      {t.index.hero.title.split(' ').map((word) => <><span class="nowrap">{word}</span>{' '}</>)}
+    <h1 class="hero__title">
+      <img class="hero__logo" data-hero-logo src="/images/logo-hero.png" alt="kalikoer" width="773" height="157" />
+      <span class="display hero__sub">
+        {t.index.hero.title.split(' ').map((word) => <><span class="nowrap">{word}</span>{' '}</>)}
+      </span>
     </h1>
     <p class="hero__lead">{t.index.hero.lead}</p>
   </div>
@@ -105,18 +108,48 @@ const event = t.index.events.cards[0];
 
   .hero__text {
     position: relative;
+    /* Linksbündig auf derselben Kante wie der Block „Nächstes Konzert“ darunter: Das Logo (Schriftzug links,
+       Signet rechts) ist nicht symmetrisch, mittig gesetzt wirkt der Text darunter verschoben. */
+    width: 100%;
+    max-width: calc(var(--wrap) + 2 * var(--pad));
+    margin: 0 auto;
     padding: 0 var(--pad) 40px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
-    text-align: center;
+    text-align: left;
   }
 
-  .hero__title { animation: hero-up 1s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  /* Die Marke ist das größte Element; „Chor im Allgäu“ steht als Unterzeile darunter. */
+  .hero__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(14px, 1.8vw, 26px);
+    animation: hero-up 1s cubic-bezier(.2, .7, .2, 1) .15s both;
+  }
+
+  .hero__logo {
+    display: block;
+    /* Die Höhe des Bildschirms begrenzt mit, damit das Logo auf flachen Laptops nicht über den Gesichtern liegt. */
+    width: min(100%, 860px, 86vh);
+    height: auto;
+    /* Weiß eingefärbt; der weiche Schatten hält es auch vor den weißen T-Shirts lesbar. */
+    filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(20, 35, 43, .35)) drop-shadow(0 6px 36px rgba(20, 35, 43, .5));
+  }
+
+  .hero__sub {
+    font-size: clamp(22px, 4.4vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    text-shadow: 0 2px 24px rgba(20, 35, 43, .45);
+  }
 
   .hero__lead {
-    max-width: 760px;
+    max-width: 980px;
+    text-wrap: pretty;
     font-size: clamp(20px, 2vw, 28px);
     line-height: 1.4;
     animation: hero-up 1s cubic-bezier(.2, .7, .2, 1) .4s both;

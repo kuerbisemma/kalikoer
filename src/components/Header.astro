@@ -142,7 +142,11 @@ const mainLinks = [
     .site-nav { padding-top: 12px; }
   }
 
-  .site-nav__logo { display: flex; align-items: center; min-height: 44px; }
+  .site-nav__logo { display: flex; align-items: center; min-height: 44px; transition: opacity .35s ease, visibility .35s; }
+
+  /* Startseite: Solange das große Logo im Hero zu sehen ist, bleibt der Platz oben links frei.
+     Das kleine Logo blendet ein, sobald das große aus dem Bild gescrollt ist (Klasse „has-logo“). */
+  :global(html.io body.page-index) .site-nav:not(.has-logo) .site-nav__logo { opacity: 0; visibility: hidden; }
 
   .site-nav__logo img {
     display: block;
@@ -241,6 +245,6 @@ const mainLinks = [
   .site-menu__small a.is-active { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 3px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .site-menu, .site-menu__main a { transition: none; }
+    .site-menu, .site-menu__main a, .site-nav__logo { transition: none; }
   }
 </style>
