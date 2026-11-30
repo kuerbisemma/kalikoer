@@ -162,7 +162,6 @@ const de = {
           isoDate: '2026-12-12',
           shortDate: 'Sa 12.12.2026 · 19.30 Uhr',
           kicker: 'Adventskonzert · 12.12.2026',
-          steps: ['Dunkelheit', 'Erwartung', 'Hoffnung'],
           facts: [
             { label: 'Wann', value: 'Samstag, 12. Dezember 2026, 19:30 Uhr · Einlass 19:00 Uhr' },
             { label: 'Wo', value: 'Kirche Maria Heimsuchung, Sonthofen' },

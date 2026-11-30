@@ -20,13 +20,7 @@ const paragraphs = Array.isArray(event.text) ? event.text : [event.text];
         {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
-      <div class="concert__steps">
-        {event.steps.map((step, index) => (
-          <span class="rv" style={`transition-delay: ${0.2 + index * 0.4}s`}>{step}</span>
-        ))}
-      </div>
-
-      <dl class="concert__facts rv" style="transition-delay: .3s">
+      <dl class="concert__facts rv" style="transition-delay: .2s">
         {event.facts.map((fact) => (
           <div>
             <dt>{fact.label}</dt>
@@ -55,19 +49,6 @@ const paragraphs = Array.isArray(event.text) ? event.text : [event.text];
   .concert__text { display: flex; flex-direction: column; gap: 28px; }
   .concert__head { display: flex; flex-direction: column; gap: 20px; }
   .concert__head h2 { margin-bottom: 4px; }
-
-  .concert__steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-    gap: 12px 20px;
-    font-weight: 900;
-    font-size: clamp(18px, 1.6vw, 22px);
-    text-transform: uppercase;
-  }
-
-  .concert__steps span { padding-top: 12px; border-top: 4px solid #6E8794; color: #9DB1BB; }
-  .concert__steps span:nth-child(2) { border-top-color: #BFD8D6; color: #BFD8D6; }
-  .concert__steps span:nth-child(3) { border-top-color: var(--yellow); color: var(--yellow); }
 
   .concert__facts { border-bottom: 1px solid var(--line-dark); }
 
