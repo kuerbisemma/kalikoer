@@ -180,7 +180,8 @@ const allg = {
       title: 'Scho g’sunga.',
       link: 'Alle Auftritte im Archiv',
       items: [
-        { title: 'Are you still listening?', meta: 'Juli 2026 · Blaichach und Immenstadt', image: '/images/kalikoer_konzert_2026-07.jpg', alt: 'Plakat zum Konzert „Are you still listening?“ im Juli 2026' },
+        { title: 'Shine little light', meta: 'Dezember 2026 · Maria Heimsuchung, Sonthofen', image: '/images/kalikoer_Konzert_2026-12-12_Shine-little-light.jpg', alt: 'Plakat zum Adventskonzert „Shine little light“ im Dezember 2026' },
+        { title: 'Are you still listening?',meta: 'Juli 2026 · Blaichach und Immenstadt', image: '/images/kalikoer_konzert_2026-07.jpg', alt: 'Plakat zum Konzert „Are you still listening?“ im Juli 2026' },
         { title: 'Salva me', meta: 'Juli 2026 · St. Verena, Fischen', image: '/images/kalikoer_26.07_Gottesdienst Fischen.jpg', alt: 'Plakat zu „Salva me“ in dr St.-Verena-Kirche in Fischen' },
         { title: 'Don’t stop me now', meta: 'September 2025 · Oberdorf und Immenstadt', image: '/images/archiv_2025-09_konzert.jpg', alt: 'Plakat zum Konzert „Don’t stop me now“ im September 2025' }
       ]
@@ -231,6 +232,12 @@ const allg = {
       {
         year: '2026',
         items: [
+          {
+            date: '12. Dezember 2026',
+            title: 'Shine little light',
+            desc: 'Mit em Adventskonzert „Shine little light“ hot kalikoer s’Publikum in dr Kirche Maria Heimsuchung in Sonthofen mitgnomma auf a Reise vo dr Dunkelheit ins Licht. In drei musikalische Teil, begleitet vo Piano und Cello, sind Werke vo Ola Gjeilo, Philip Stopford, John Rutter und andere erklunga.',
+            tag: 'Konzert'
+          },
           {
             date: '17. & 19. Juli 2026',
             title: 'Are you still listening?',
