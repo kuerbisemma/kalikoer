@@ -169,6 +169,14 @@ const allg = {
         }
       ]
     },
+    projectChoir: {
+      kicker: 'Projektchor · Anmeldung bis 1.2.2027',
+      title: 'Frauen.\u200BStimmen',
+      text: [
+        'Luscht auf a Chorprojekt? Für „Frauen.Stimmen“, a Soiree vom Projektchor kalliope, suacha mir Sängerinna in Sopran und Alt.',
+        'Probt wird am 9. und 10. April 2027 in Immenstadt, s’Konzert isch am 8. Mai 2027 in St. Mauritius, Seifriedsberg. Alle Infos und d’Anmeldung findsch do.'
+      ]
+    },
     mood: {
       quote: 'Lehrer treffat auf Archi\u00ADtekta, Physio\u00ADthera\u00ADpeutinna auf Software-Entwickler, Marketing\u00ADprofis auf Hütta\u00ADwirt.',
       sub: 'Was üs zammaschweißt? D’Begeisterung für d’Musik.',

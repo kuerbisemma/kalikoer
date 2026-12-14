@@ -1,0 +1,45 @@
+---
+import { getTranslations, type Language } from '../../i18n';
+
+interface Props {
+  language?: Language;
+}
+
+const { language = 'de' } = Astro.props;
+const t = getTranslations(language);
+const project = t.index.projectChoir;
+---
+
+<section id="projektchor" class="block block--dark">
+  <div class="wrap project">
+    <div class="project__text rv">
+      <span class="kicker kicker--yellow">{project.kicker}</span>
+      <h2 class="display display--col">{project.title}</h2>
+      {project.text.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <!-- Das Skript setzt an seiner Stelle einen iframe mit der Anmeldung ein. -->
+    <div class="project__widget rv" style="transition-delay: .2s">
+      <script
+        is:inline
+        src="https://project-choir.kalikoer.com/widget.js"
+        data-widget="https://project-choir.kalikoer.com/p/frauen-stimmen-qcrh/widget?design=hell"
+        data-title="Anmeldung: Frauen.Stimmen"
+        async></script>
+    </div>
+  </div>
+</section>
+
+<style>
+  .project {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 56px clamp(40px, 6vw, 88px);
+    align-items: center;
+  }
+
+  .project__text { display: flex; flex-direction: column; gap: 20px; }
+  .project__text h2 { margin-bottom: 4px; }
+
+  .project__widget { width: 100%; max-width: 480px; justify-self: center; }
+</style>

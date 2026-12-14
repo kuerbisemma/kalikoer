@@ -171,6 +171,14 @@ const de = {
         }
       ]
     },
+    projectChoir: {
+      kicker: 'Projektchor · Anmeldung bis 1.2.2027',
+      title: 'Frauen.\u200BStimmen',
+      text: [
+        'Lust auf ein Chorprojekt? Für „Frauen.Stimmen“, eine Soiree des Projektchores kalliope, suchen wir Sängerinnen in Sopran und Alt.',
+        'Geprobt wird am 9. und 10. April 2027 in Immenstadt, das Konzert ist am 8. Mai 2027 in St. Mauritius, Seifriedsberg. Alle Infos und die Anmeldung findest du hier.'
+      ]
+    },
     mood: {
       quote: 'Lehrer treffen auf Archi\u00ADtekten, Physio\u00ADthera\u00ADpeutinnen auf Software-Entwickler, Marketing\u00ADprofis auf Hütten\u00ADwirte.',
       sub: 'Was uns zusammenschweißt? Die Begeisterung für Musik.',
