@@ -149,24 +149,22 @@ const de = {
       title: 'Termine & Auftritte.',
       cards: [
         {
-          date: '12. Dezember 2026 · 19:30 Uhr',
-          title: 'Shine little light',
+          date: 'Juli 2027',
+          title: 'Poesie.',
           text: [
-            'Mit unserem Adventskonzert „Shine Little Light“ laden wir euch auf eine besondere Reise von der Dunkelheit ins Licht ein.',
-            'In drei musikalischen Teilen erlebt ihr den Weg durch Dunkelheit, Erwartung und Hoffnung – bis das Licht schließlich immer heller wird und erstrahlt. Begleitet von Piano und Cello greifen wir die ruhige, besinnliche Stimmung der Adventszeit auf und schaffen Raum für alles, was diese Zeit ausmacht: Innehalten, Zuhören, Vorfreude spüren.',
-            'Lasst euch von moderner, stimmungsvoller Chormusik und besonderen Klängen mitnehmen und kommt mit uns auf diese kleine Reise.'
+            'Vom Sagen & vom Singen – Poetry & Chorkonzert.',
+            'Eine Kooperation aus Allgäu Slam e.V. und kalikoer.',
+            'Informationen folgen.'
           ],
-          meta: ['Kirche Maria Heimsuchung, Sonthofen'],
-          image: '/images/kalikoer_Konzert_2026-12-12_Shine-little-light.jpg',
-          imageAlt: 'Plakat zum Chorkonzert "Shine little light" am 12. Dezember 2026 in der Kirche Maria Heimsuchung, Sonthofen',
-          isoDate: '2026-12-12',
-          shortDate: 'Sa 12.12.2026 · 19.30 Uhr',
-          kicker: 'Adventskonzert · 12.12.2026',
+          meta: ['Sonthofen und Immenstadt'],
+          image: '/images/kalikoer_Konzert_2027-07_Poesie.jpg',
+          imageAlt: 'Plakat zu „Poesie. Vom Sagen & vom Singen“, Poetry & Chorkonzert von Allgäu Slam e.V. und kalikoer im Juli 2027',
+          isoDate: '2027-07-31',
+          shortDate: 'Juli 2027',
+          kicker: 'Ausblick · Juli 2027',
           facts: [
-            { label: 'Wann', value: 'Samstag, 12. Dezember 2026, 19:30 Uhr · Einlass 19:00 Uhr' },
-            { label: 'Wo', value: 'Kirche Maria Heimsuchung, Sonthofen' },
-            { label: 'Musik', value: 'Werke von Ola Gjeilo, Philip Stopford, John Rutter u. v. m.' },
-            { label: 'Eintritt', value: 'frei · Spenden willkommen' }
+            { label: 'Wann', value: 'Juli 2027' },
+            { label: 'Wo', value: 'Sonthofen und Immenstadt' }
           ]
         }
       ]
