@@ -1,5 +1,6 @@
 ---
 import { getTranslations, type Language } from '../../i18n';
+import { pressForConcert, pressHref } from '../../data/presse';
 
 interface Props {
   language?: Language;
@@ -9,10 +10,11 @@ const { language = 'de' } = Astro.props;
 const t = getTranslations(language);
 
 // Bilder in derselben Reihenfolge wie die Einträge in den Sprachdateien.
-const images = [
+// „concert“ verknüpft die Karte mit den Presseartikeln in src/data/presse.ts.
+const images: { src: string; alt: string; concert?: string }[][] = [
   [
-    { src: '/images/kalikoer_Konzert_2026-12-12_Shine-little-light.jpg', alt: 'Plakat Shine little light, Dezember 2026' },
-    { src: '/images/kalikoer_konzert_2026-07.jpg',alt: 'Are you still listening?' },
+    { src: '/images/kalikoer_Konzert_2026-12-12_Shine-little-light.jpg', alt: 'Plakat Shine little light, Dezember 2026', concert: 'shine-little-light' },
+    { src: '/images/kalikoer_konzert_2026-07.jpg', alt: 'Are you still listening?', concert: 'are-you-still-listening' },
     { src: '/images/kalikoer_26.07_Gottesdienst Fischen.jpg', alt: 'Plakat Salva me in Fischen' }
   ],
   [
@@ -31,6 +33,7 @@ const images = [
       <div class="archive-grid">
         {year.items.map((item, itemIndex) => {
           const image = images[yearIndex]?.[itemIndex];
+          const press = image?.concert ? pressForConcert(image.concert) : undefined;
           return (
             <article class="archive-card rv" style={`transition-delay: ${(itemIndex % 3) * 0.12}s`}>
               {image && (
@@ -43,6 +46,28 @@ const images = [
                 <h3 class="card-title">{item.title}</h3>
                 <p class="card-desc">{item.desc}</p>
                 <span class="card-tag">{item.tag}</span>
+                {press && (press.review || press.previews.length > 0) && (
+                  <div class="card-press">
+                    {press.review?.quote && (
+                      <figure class="press-quote">
+                        <blockquote lang="de">„{press.review.quote}“</blockquote>
+                        <figcaption>{press.review.author}, {press.review.source}</figcaption>
+                      </figure>
+                    )}
+                    {press.review && (
+                      <a class="press-link" href={pressHref(press.review, language)}>
+                        {t.archiv.press.read}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                      </a>
+                    )}
+                    {press.previews.map((preview) => (
+                      <a class="press-link press-link--minor" href={pressHref(preview, language)}>
+                        {t.archiv.press.readPreview}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           );
@@ -113,4 +138,42 @@ const images = [
     font-size: 15px;
     text-transform: uppercase;
   }
+
+  .card-press {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 14px;
+    padding-top: 18px;
+    border-top: 2px solid var(--mint);
+  }
+
+  .press-quote { margin: 0 0 10px; padding-left: 16px; border-left: 4px solid var(--yellow); }
+
+  .press-quote blockquote {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(20px, 1.8vw, 23px);
+    line-height: 1.3;
+    color: var(--teal);
+  }
+
+  .press-quote figcaption { margin-top: 8px; font-size: 16px; color: var(--muted); }
+
+  .press-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 900;
+    font-size: 18px;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .press-link svg { flex: none; width: 22px; height: 22px; transition: transform .25s ease; }
+  .press-link:hover svg { transform: translateX(6px); }
+  .press-link--minor { font-weight: 700; font-size: 16px; color: var(--muted); }
+  .press-link--minor svg { width: 18px; height: 18px; }
 </style>

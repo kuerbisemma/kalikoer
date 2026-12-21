@@ -235,6 +235,15 @@ const de = {
       title: 'Archiv.',
       text: 'Alle Auftritte, Konzerte und Aktionen von kalikoer im Überblick.'
     },
+    press: {
+      read: 'Pressestimme lesen',
+      readPreview: 'Vorbericht lesen',
+      kinds: { review: 'Konzertkritik', preview: 'Vorbericht' },
+      by: 'Von',
+      openPdf: 'Als PDF öffnen',
+      back: 'Zurück zum Archiv',
+      credit: 'Erschienen im {source} am {date}. Wiedergabe mit freundlicher Genehmigung.'
+    },
     years: [
       {
         year: '2026',

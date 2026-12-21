@@ -238,6 +238,15 @@ const allg = {
       title: 'Archiv.',
       text: 'Alle vergangene und kommende Auftritte, Konzerte und Aktionen vo kalikoer im Überblick.'
     },
+    press: {
+      read: 'Pressestimm leasa',
+      readPreview: 'Vorbericht leasa',
+      kinds: { review: 'Konzertkritik', preview: 'Vorbericht' },
+      by: 'Vo',
+      openPdf: 'Als PDF aufmacha',
+      back: 'Zruck zum Archiv',
+      credit: 'Erschiena im {source} am {date}. Wiedergabe mit freundlicher Genehmigung.'
+    },
     years: [
       {
         year: '2026',

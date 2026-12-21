@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSection from '../../features/presse/ArticleSection.astro';
+import { pressArticles, type PressArticle } from '../../data/presse';
+
+export function getStaticPaths() {
+  return pressArticles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+interface Props {
+  article: PressArticle;
+}
+
+const language = 'de' as const;
+const { article } = Astro.props;
+---
+
+<BaseLayout
+  title={`${article.headline} – Presse – kalikoer`}
+  description={article.intro}
+  canonicalPath={`/presse/${article.slug}`}
+  languageBasePath={`/presse/${article.slug}`}
+  language={language}
+  bodyClass="page-archiv"
+  activePage="archiv"
+  contactHref="index.html#kontakt"
+  ogImage={`/presse/${article.slug}.webp`}
+>
+  <ArticleSection article={article} language={language} />
+</BaseLayout>
