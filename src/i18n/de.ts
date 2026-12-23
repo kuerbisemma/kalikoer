@@ -162,11 +162,11 @@ const de = {
           shortDate: '18. & 25. Juli 2027',
           kicker: 'Ausblick · Juli 2027',
           facts: [
-            { label: 'Wann', value: 'Sonntag, 18. Juli 2027 · 19 Uhr (Einlass 18:30)' },
+            { group: '1. Termin · Sonthofen', label: 'Wann', value: 'Sonntag, 18. Juli 2027 · 19 Uhr (Einlass 18:30)' },
             { label: 'Wo', value: 'Täufer-Johannis-Kirche, Sonthofen' },
-            { label: 'Wann', value: 'Sonntag, 25. Juli 2027 · 19 Uhr (Einlass 18:30)' },
+            { group: '2. Termin · Immenstadt', label: 'Wann', value: 'Sonntag, 25. Juli 2027 · 19 Uhr (Einlass 18:30)' },
             { label: 'Wo', value: 'Schloss Immenstadt' },
-            { label: 'Dauer', value: 'ca. 2 Stunden inklusive Pause' }
+            { group: 'Für beide Termine', label: 'Dauer', value: 'ca. 2 Stunden inklusive Pause' }
           ]
         }
       ]

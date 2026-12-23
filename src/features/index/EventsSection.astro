@@ -22,10 +22,13 @@ const paragraphs = Array.isArray(event.text) ? event.text : [event.text];
 
       <dl class="concert__facts rv" style="transition-delay: .2s">
         {event.facts.map((fact) => (
-          <div>
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
+          <>
+            {'group' in fact && fact.group && <h3 class="concert__group">{fact.group}</h3>}
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          </>
         ))}
       </dl>
     </div>
@@ -50,7 +53,15 @@ const paragraphs = Array.isArray(event.text) ? event.text : [event.text];
   .concert__head { display: flex; flex-direction: column; gap: 20px; }
   .concert__head h2 { margin-bottom: 4px; }
 
-  .concert__facts { border-bottom: 1px solid var(--line-dark); }
+  .concert__facts { display: flex; flex-direction: column; }
+
+  .concert__group {
+    margin: 32px 0 12px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--yellow);
+  }
+  .concert__group:first-child { margin-top: 0; }
 
   .concert__facts div {
     padding: 14px 0;
@@ -59,6 +70,9 @@ const paragraphs = Array.isArray(event.text) ? event.text : [event.text];
     flex-wrap: wrap;
     gap: 4px 24px;
   }
+
+  .concert__facts div:last-child { border-bottom: 1px solid var(--line-dark); }
+  .concert__facts div:has(+ .concert__group) { border-bottom: 1px solid var(--line-dark); }
 
   .concert__facts dt { flex: none; width: 110px; font-weight: 800; text-transform: uppercase; }
   .concert__facts dd { flex: 1 1 260px; }
