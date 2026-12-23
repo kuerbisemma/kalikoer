@@ -153,18 +153,20 @@ const de = {
           title: 'Poesie.',
           text: [
             'Vom Sagen & vom Singen – Poetry & Chorkonzert.',
-            'Eine Kooperation aus Allgäu Slam e.V. und kalikoer.',
-            'Informationen folgen.'
+            'Eine Kooperation aus Allgäu Slam e.V. und kalikoer.'
           ],
           meta: ['Sonthofen und Immenstadt'],
           image: '/images/kalikoer_Konzert_2027-07_Poesie.jpg',
           imageAlt: 'Plakat zu „Poesie. Vom Sagen & vom Singen“, Poetry & Chorkonzert von Allgäu Slam e.V. und kalikoer im Juli 2027',
-          isoDate: '2027-07-31',
-          shortDate: 'Juli 2027',
+          isoDate: '2027-07-25',
+          shortDate: '18. & 25. Juli 2027',
           kicker: 'Ausblick · Juli 2027',
           facts: [
-            { label: 'Wann', value: 'Juli 2027' },
-            { label: 'Wo', value: 'Sonthofen und Immenstadt' }
+            { label: 'Wann', value: 'Sonntag, 18. Juli 2027 · 19 Uhr (Einlass 18:30)' },
+            { label: 'Wo', value: 'Täufer-Johannis-Kirche, Sonthofen' },
+            { label: 'Wann', value: 'Sonntag, 25. Juli 2027 · 19 Uhr (Einlass 18:30)' },
+            { label: 'Wo', value: 'Schloss Immenstadt' },
+            { label: 'Dauer', value: 'ca. 2 Stunden inklusive Pause' }
           ]
         }
       ]
