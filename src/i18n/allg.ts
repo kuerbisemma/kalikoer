@@ -160,13 +160,13 @@ const allg = {
           meta: ['Sonthofen und Immenstadt'],
           image: '/images/kalikoer_Konzert_2027-07_Poesie.jpg',
           imageAlt: 'Plakat zu „Poesie. Vom Sagen & vom Singen“, Poetry & Chorkonzert von Allgäu Slam e.V. und kalikoer im Juli 2027',
-          isoDate: '2027-07-25',
-          shortDate: '18. & 25. Juli 2027',
+          isoDate: '2027-07-24',
+          shortDate: '18. & 24. Juli 2027',
           kicker: 'Ausblick · Juli 2027',
           facts: [
             { group: '1. Termin · Sonthofen', label: 'Wann', value: 'Sonntag, 18. Juli 2027 · 19 Uhr (Einlass 18:30)' },
             { label: 'Wo', value: 'Täufer-Johannis-Kirche, Sonthofen' },
-            { group: '2. Termin · Immenstadt', label: 'Wann', value: 'Sonntag, 25. Juli 2027 · 19 Uhr (Einlass 18:30)' },
+            { group: '2. Termin · Immenstadt', label: 'Wann', value: 'Samstag, 24. Juli 2027 · 19 Uhr (Einlass 18:30)' },
             { label: 'Wo', value: 'Schloss Immenstadt' },
             { group: 'Für beide Termine', label: 'Dauer', value: 'ca. 2 Stunden inklusive Pause' }
           ]
