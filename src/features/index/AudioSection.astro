@@ -1,5 +1,6 @@
 ---
 import { getTranslations, type Language } from '../../i18n';
+import { social } from '../../data/social';
 
 interface Props {
   language?: Language;
@@ -37,6 +38,11 @@ const tracks = [
         </li>
       ))}
     </ul>
+
+    <a href={social.youtube} target="_blank" rel="noopener" class="arrow-link arrow-link--teal audio__more rv">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+      {t.index.audio.youtubeLink}
+    </a>
   </div>
 </section>
 
@@ -165,6 +171,7 @@ const tracks = [
   .audio { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 56px); }
   .audio__head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
   .audio__list { list-style: none; border-bottom: 4px solid var(--teal); }
+  .audio__more { align-self: center; }
 
   .track {
     padding: clamp(18px, 2.4vw, 26px) clamp(8px, 1.6vw, 20px);

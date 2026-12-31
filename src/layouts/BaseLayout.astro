@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { getTranslations, type Language } from '../i18n';
+import { social } from '../data/social';
 
 interface Props {
   title: string;
@@ -47,6 +48,7 @@ const musicGroupSchema = {
   genre: 'Chormusik',
   description,
   image: ogImageUrl,
+  sameAs: [social.instagram, social.youtube],
   areaServed: [
     {
       '@type': 'City',

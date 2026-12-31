@@ -1,5 +1,6 @@
 ---
 import { getTranslations, type Language } from '../i18n';
+import { social } from '../data/social';
 
 interface Props {
   language?: Language;
@@ -52,7 +53,8 @@ const allgPath = languageBasePath === '/' ? '/allg.html' : `/allg${languageBaseP
 
     <nav class="site-footer__col" aria-label={t.footer.stay}>
       <h2>{t.footer.stay}</h2>
-      <a href="https://www.instagram.com/kalikoer" target="_blank" rel="noopener">{t.footer.instagram}</a>
+      <a href={social.instagram} target="_blank" rel="noopener">{t.footer.instagram}</a>
+      <a href={social.youtube} target="_blank" rel="noopener">{t.footer.youtube}</a>
       <a href={`${homeHref}#newsletter`}>Newsletter</a>
       <a href={`${joinHref}#kontakt`}>{t.footer.contact}</a>
       <a href="https://buymeacoffee.com/kalikoer" target="_blank" rel="noopener noreferrer" class="site-footer__support" aria-label={t.index.hero.supportAria}>{t.footer.support}</a>

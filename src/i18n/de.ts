@@ -23,6 +23,7 @@ const de = {
     open: 'Menü öffnen',
     close: 'Menü schließen',
     instagram: 'kalikoer auf Instagram',
+    youtube: 'kalikoer auf YouTube',
     concerts: 'Konzerte',
     audio: 'Hörproben',
     about: 'Über uns',
@@ -48,6 +49,7 @@ const de = {
     dataProtection: 'Datenschutz',
     imprint: 'Impressum',
     instagram: 'Instagram: Kalikoer',
+    youtube: 'YouTube: Kalikoer',
     listen: 'Hören',
     choir: 'Chor',
     stay: 'Dranbleiben',
@@ -142,6 +144,7 @@ const de = {
       tag: 'Klangbeispiele',
       title: 'Hörproben.',
       text: 'Hier findest du Beispiele von unseren Live-Auftritten. Viel Spaß beim Anhören!',
+      youtubeLink: 'Mehr von uns auf YouTube',
       unsupported: 'Dein Browser unterstützt das Audio-Element nicht.'
     },
     events: {

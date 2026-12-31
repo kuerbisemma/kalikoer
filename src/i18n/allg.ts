@@ -23,6 +23,7 @@ const allg = {
     open: 'Menü aufmacha',
     close: 'Menü zuamacha',
     instagram: 'kalikoer auf Instagram',
+    youtube: 'kalikör auf YouTube',
     concerts: 'Konzerte',
     audio: 'Hörproba',
     about: 'Mir san mir',
@@ -48,6 +49,7 @@ const allg = {
     dataProtection: 'Datenschutz',
     imprint: 'Impressum',
     instagram: 'Instagram: Kalikör',
+    youtube: 'YouTube: Kalikör',
     listen: 'Höra',
     choir: 'Chor',
     stay: 'Dranbleiba',
@@ -144,6 +146,7 @@ const allg = {
       tag: 'Klangbeispiel',
       title: 'Hörproba.',
       text: 'Do findsch a paar Beispiel zum Reihöra.',
+      youtubeLink: 'Meh vu üs uf YouTube',
       unsupported: 'Dei Browser unterstützt des Audio-Element it.'
     },
     events: {
